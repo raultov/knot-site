@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-05T22:41:52.437Z",
+  "generatedAt": "2026-12-06T14:57:05.697Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.12.0",
+      "title": "Files symlinked into a cloned repository are no longer indexed",
+      "date": "2026-12-06",
+      "summary": "knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore…",
+      "highlights": [
+        "Files symlinked into a cloned repository are no longer indexed (knot 1.18.0, #23). knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore over REST and /mcp. Local-path repositories were already safe, since the local sync skips symlinks; clones were not. Now only regular files are indexed, and symlinks to files inside the repository are skipped as duplicates. Content indexed through a symlink before the upgrade stays searchable until its repository's next sync, which removes it (verified: index with 0.11.1, restart on this version against the same stores, POST /api/repos/{id}/sync without re-registering). After upgrading, sync every repository instead of waiting for the max-age re-index.",
+        "A repository left pending by a full job queue is picked up on the next scheduler tick (#21). When a job ended with a sync pending and the queue was full, the repository stayed pending with resync_pending: true until the stale-lock timeout (1 h by default) or another sync, because the scheduler only picked it up when no lock file existed, and every job leaves its lock file behind. It now picks it up when no worker holds the lock.",
+        "Idle repositories are no longer re-indexed on every scheduler tick (#22). Once the lock file of a repository's last job was older than KNOT_SERVER_STALE_LOCK_TIMEOUT_SECS, the stale-lock recovery treated it as orphaned and enqueued a sync on every tick, ignoring KNOT_SERVER_MAX_INDEX_AGE_SECS. Only a repository still in cloning / pulling / indexing can have an orphaned lock now; it is re-queued with the same compare-and-set and Clone/Pull choice as the stuck-repository check. With the defaults (poll interval and max age both 24 h) this matched the daily re-index, so it was only visible with a shorter poll interval.",
+        "Incremental syncs keep the OVERRIDES edges of a Java/Kotlin/Groovy/C# class edited alone (knot 1.18.0). Its *Overrides* group, and its methods' *Overridden by* and *Dispatched calls* groups, were lost until a full re-index."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.18.0",
@@ -119,18 +133,6 @@
         "Unit tests (feature ort-load-dynamic, so they run under --all-features) cover the library path resolution, the error message, the cached failure, and Embedder init failing before any download."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.10.1",
-      "title": "explore_file over POST /mcp returns the whole outline to every client",
-      "date": "2026-11-14",
-      "summary": "Its structuredContent held only markup_count and markup_references, while the outline was only in the text, so MCP clients that read structuredContent when it is present lost the entities.",
-      "highlights": [
-        "explore_file over POST /mcp returns the whole outline to every client (knot 1.16.1, #12). Its structuredContent held only markup_count and markup_references, while the outline was only in the text, so MCP clients that read structuredContent when it is present lost the entities. The tool now returns text only, like the other six tools.",
-        "Upgrade knot to 1.16.1. The serverInfo description and the explore_file, find_callers and search_hybrid_context descriptions list every indexed language family instead of only Java/TypeScript. No re-index needed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
   ]
 }
