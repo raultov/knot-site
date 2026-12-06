@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-06T14:57:05.697Z",
+  "generatedAt": "2026-12-06T21:29:28.837Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.19.0",
+      "title": "explore_file / knot explore bind the path of their \"did you mean\" lookup as a…",
+      "date": "2026-12-06",
+      "summary": "The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every…",
+      "highlights": [
+        "explore_file / knot explore bind the path of their \"did you mean\" lookup as a Cypher parameter (#71). The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every entity of every repository. The MCP tool takes that path from the model, so indexed content could trigger it. Every version since v1.5.1 is affected; upgrading is recommended.",
+        "The index state records the hash of each file as the parser read it, instead of reading every parsed file again once the run ends (#66). A file deleted during a run (a checkout, an editor's temporary file) made the run exit 1 at \"Updating index state\" after everything was ingested; it is now removed by the next run. A file edited during a run recorded its new hash over its old entities, so its edit was never indexed; the next run now re-indexes it.",
+        "Re-indexing a C# class alone keeps its EXTENDS, IMPLEMENTS and OVERRIDES edges to unchanged base classes and interfaces (#67). Type references resolved by name only kept candidates of a known type kind, and only the batch's kinds were known, so a supertype outside the batch was dropped; Java and Kotlin escaped through their import resolution. Type-like entities read from the graph now carry their kind (EntityMappings::type_kinds), which also lets such references resolve to dependency repositories.",
+        "knot deps / list_repo_dependencies follow the build manifests (#68). A dependency removed from a manifest kept its DEPENDS_ON edge, even after --clean; the next run of the consumer now deletes the edges its declarations no longer resolve to."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.12.0",
@@ -117,20 +131,6 @@
         "explore_file no longer returns a partial structuredContent (knot-server#12). It held only markup_count and markup_references (plus ambiguous_path_candidates when present), while the outline was only in the text. MCP clients that read structuredContent when it is present lost the whole file outline. The tool now returns text only, like the other six tools; the text already carries the markup summary and the ambiguous path candidates.",
         "The serverInfo description and the explore_file, find_callers and search_hybrid_context descriptions list every indexed language family instead of only Java/TypeScript (or Java, Kotlin, C# and TypeScript).",
         "No re-index needed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.16.0",
-      "title": "ort-load-dynamic cargo feature (#54)",
-      "date": "2026-11-14",
-      "summary": "The default build links the prebuilt static ONNX Runtime that ort downloads, which needs glibc 2.38+ / libstdc++ 13+ to link and a CPU with AVX to run (Illegal instruction otherwise).",
-      "highlights": [
-        "ort-load-dynamic cargo feature (#54). The default build links the prebuilt static ONNX Runtime that ort downloads, which needs glibc 2.38+ / libstdc++ 13+ to link and a CPU with AVX to run (Illegal instruction otherwise). With --features ort-load-dynamic, nothing is downloaded or linked, and the binaries load Microsoft's official shared library at run time from ORT_DYLIB_PATH. It must be ONNX Runtime 1.27 or newer; 1.28.0 is the version ort targets. The binaries built this way need glibc 2.34 and no libstdc++. Library consumers (knot-lite, knot-server) forward it with ort-load-dynamic = [\"knot/ort-load-dynamic\"]. The default build is unchanged.",
-        "With that feature, Embedder::init loads ONNX Runtime before any model download. A missing or too old library becomes an error naming ORT_DYLIB_PATH and the minimum version, instead of a panic in the first embedding call. pipeline::embed::runtime::ensure_loaded() is public so consumers can check earlier, and it is a no-op in the default build. The first outcome is cached for the process, because ort 2.0.0-rc.13 cannot safely retry a failed load.",
-        "make build / make install and the CI binaries for E2E build with default features instead of --all-features, which would now turn on ort-load-dynamic and require the shared library at run time. Clippy and unit tests keep --all-features.",
-        "Unit tests (feature ort-load-dynamic, so they run under --all-features) cover the library path resolution, the error message, the cached failure, and Embedder init failing before any download."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     }
