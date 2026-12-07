@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.20.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A supported file the indexer cannot read (permissions) no longer makes every… — It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable. (2026-12-07)
 - [v1.19.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): explore_file / knot explore bind the path of their "did you mean" lookup as a… — The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every… (2026-12-06)
 - [v0.12.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Files symlinked into a cloned repository are no longer indexed — knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore… (2026-12-06)
 - [v1.18.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Discovery no longer follows symlinks (#58) — A file symlink inside the repository pointing outside it was read and indexed, so its code reached Neo4j, Qdrant and search/explore. (2026-12-05)
 - [v1.17.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): An incremental run no longer trusts a .knot/index_state.json that outlived the… — When the state file tracks files of a repository and Neo4j has no :Repository node for it (databases emptied or replaced, or the repository deleted from them), the run logs a warning and indexes… (2026-12-05)
 - [v0.11.1 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Agent skills are now three admin skills in the Agent Skills format — Code exploration goes through the MCP endpoint (/mcp), so the curl-based skills that duplicated it (search, callers, explore, deps, workflows), the raw-subgraph graph skill and the… (2026-11-28)
-- [v0.11.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): GET /api/repos and GET /api/repos/{id} no longer return webhook secrets — They returned each repository's webhook_secret in plain text, so anyone who could reach the unauthenticated API could forge signed webhook deliveries. (2026-11-28)
 
 ## Documentation
 

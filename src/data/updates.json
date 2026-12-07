@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-06T21:29:28.837Z",
+  "generatedAt": "2026-12-07T23:34:41.944Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.20.0",
+      "title": "A supported file the indexer cannot read (permissions) no longer makes every…",
+      "date": "2026-12-07",
+      "summary": "It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable.",
+      "highlights": [
+        "A supported file the indexer cannot read (permissions) no longer makes every incremental run exit 1 with \"Failed to read file for hashing\" before indexing anything (#73). It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable. The parser used to skip unreadable files silently; it now logs a warning naming the file.",
+        "An endpoint path built from a constant of another file follows an incremental edit of that file alone (#74). The state file now records, for each file whose endpoint paths use constants of other files, every file they were looked up in (file_dependencies), and an unchanged file is re-indexed when one of them is modified, added or deleted.",
+        "Java records are indexed as classes, with their implements clause, so IMPLEMENTS and OVERRIDES edges link them and explore/search/callers list them (#75). Only their methods were indexed.",
+        "Moving a file to another directory keeps the edges from unchanged callers (#76). A move is a deletion plus an addition, and edges into deleted files were dropped; they are now captured too and re-pointed at the entity with the same FQN, kind and signature in a file the run indexed. This covers files whose FQNs do not depend on their path (C, a Kotlin file moved within its package)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.19.0",
@@ -120,19 +134,6 @@
         "Build with Rust 1.100.0. The Docker build stage installs the 1.100.0 toolchain instead of 1.98.0. A new rust-toolchain.toml pins the channel (with rustfmt and clippy), and every GitHub workflow installs dtolnay/rust-toolchain@1.100.0 instead of the moving stable ref. The release workflow also pins the toolchain in build-local-artifacts before dist build, so the artifacts attached to a GitHub Release are compiled with 1.100.0 rather than whichever stable the runner carries."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.16.1",
-      "title": "explore_file no longer returns a partial structuredContent (knot-server#12)",
-      "date": "2026-11-14",
-      "summary": "It held only markup_count and markup_references (plus ambiguous_path_candidates when present), while the outline was only in the text.",
-      "highlights": [
-        "explore_file no longer returns a partial structuredContent (knot-server#12). It held only markup_count and markup_references (plus ambiguous_path_candidates when present), while the outline was only in the text. MCP clients that read structuredContent when it is present lost the whole file outline. The tool now returns text only, like the other six tools; the text already carries the markup summary and the ambiguous path candidates.",
-        "The serverInfo description and the explore_file, find_callers and search_hybrid_context descriptions list every indexed language family instead of only Java/TypeScript (or Java, Kotlin, C# and TypeScript).",
-        "No re-index needed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     }
   ]
 }
