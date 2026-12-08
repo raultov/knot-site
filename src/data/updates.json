@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-08T17:48:14.637Z",
+  "generatedAt": "2026-12-08T21:44:38.254Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.21.0",
+      "title": "Nothing from a gitignored file (#85) or read through a symlink (#86) reaches…",
+      "date": "2026-12-08",
+      "summary": "The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or…",
+      "highlights": [
+        "Nothing from a gitignored file (#85) or read through a symlink (#86) reaches the index any more. The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or symlinked constants file, or a symlinked package directory, put its values into endpoint names, FQNs, docstrings and embedded text although knot files did not list it. The lookup now reads only the files of the batch and those file discovery lists (http_endpoints/repo_files.rs); such a route keeps its <expression> placeholder. The application configuration read for HTTP client linking had the same gap (a gitignored application-local.yml supplied base URL hosts) and is now listed through discovery too.",
+        "A Rust repository with two directory symlinks pointing back at an ancestor no longer stalls the indexer (#87). The Cargo.toml walk of crate discovery followed directory symlinks with no visited set and branched at every level; it now skips symlinks, as file discovery does.",
+        "A JavaScript file re-indexed alone keeps its REFERENCES_DOM and USES_CSS_CLASS edges to the HTML ids and CSS classes of unchanged files (#88). The resolver only knew the kinds of types read from the graph, and the kind-exact web resolution dropped every other candidate; HTML ids and CSS classes now keep their kind (EntityMappings::target_kinds).",
+        "this.m() bound to a method of a grandparent class survives an incremental run that re-indexes only the subclass (#89). The hierarchy walk knew only the batch's extends clauses and stopped at the unchanged parent, leaving the call to a homonym or to nobody; the graph's EXTENDS edges now seed the resolver's extends_map, the batch's replacing those of the types it re-parsed."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.20.1",
@@ -97,20 +111,6 @@
         "A run that wipes the repository from the databases (--clean, or a full index) deletes .knot/index_state.json first (#59). A --clean run failing after its wipe (an embedder that cannot start, a database error) left the old state on disk and the :Repository node in the graph, so every later incremental run reported \"No files changed\" over an empty index; the next run now indexes every file.",
         ".knot/ directories are never indexed (#60). With --include-config-files, knot indexed its own index_state.json (and could index the JSON files of its model cache) and re-indexed it on every run, so an unchanged repository never reported \"No files changed\".",
         "Re-indexing a Java/Kotlin/Groovy/C# class alone keeps its OVERRIDES edges to the unchanged supertypes it extends or implements (#61). The overrides pass only saw the files of the run, so after an incremental run the edited class lost its *Overrides* group, and its methods their *Overridden by* and *Dispatched calls* groups, until the next --clean. The pass now reads the supertypes outside the batch, their ancestors and their same-named methods from the graph (src/db/graph/supertypes.rs), within the repository. A method newly added to a supertype re-indexed alone still gains no edge from its unchanged subtypes until they are re-indexed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.17.0",
-      "title": "An incremental run no longer trusts a .knot/index_state.json that outlived the…",
-      "date": "2026-12-05",
-      "summary": "When the state file tracks files of a repository and Neo4j has no :Repository node for it (databases emptied or replaced, or the repository deleted from them), the run logs a warning and indexes…",
-      "highlights": [
-        "An incremental run no longer trusts a .knot/index_state.json that outlived the databases (#57). When the state file tracks files of a repository and Neo4j has no :Repository node for it (databases emptied or replaced, or the repository deleted from them), the run logs a warning and indexes every file, instead of classifying them all as unchanged and indexing nothing. Every completed run upserts that node before it saves the state, so a consistent index is never re-indexed. The check costs one Cypher query per non---clean run, watch-mode runs included.",
-        "Every suite honours KNOT_SKIP_BUILD=1 (#55). 18 of the 23 suites called cargo build and cargo run regardless, so the CI *E2E Integration Tests* job rebuilt knot (about 9.5 of its 28 minutes) and tested binaries other than the ones *Build Release Binaries* produced; binaries built with --features ort-load-dynamic were replaced by default ones. The suites now source tests/lib/knot_bins.sh, which builds the three binaries unless KNOT_SKIP_BUILD=1 (or KNOT_BIN_DIR points at other binaries) and exports KNOT_INDEXER_BIN, KNOT_CLI_BIN and KNOT_MCP_BIN. The orchestrator builds once and the suites never call cargo.",
-        "Graph assertions query Neo4j over its HTTP API with curl and jq (tests/lib/neo4j_query.sh) instead of docker exec … cypher-shell or a host cypher-shell (#56), in 10 suites and tests/lib/assert_neo4j_relationships.sh. A rejected query prints the query and Neo4j's error; failing assertions print their query. Relationship checks return type(r), since HTTP returns a relationship as its property map.",
-        "KNOT_E2E_EXTERNAL_DB=1 ./tests/run_all_e2e_fast.sh runs against databases that are already up on the e2e ports (#57): no Docker command, ports probed with bash's /dev/tcp plus a Cypher RETURN 1, databases left running. Each suite that indexes a fixed fixture directory deletes its .knot/index_state.json first, so it passes again after the databases are emptied. The README documents addresses, credentials and variables."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
