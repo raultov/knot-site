@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-07T23:34:41.944Z",
+  "generatedAt": "2026-12-08T08:31:51.982Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.20.1",
+      "title": "A Java endpoint path built from a constant brought in by import static, single…",
+      "date": "2026-12-08",
+      "summary": "Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its…",
+      "highlights": [
+        "A Java endpoint path built from a constant brought in by import static, single (import static com.x.ApiPaths.BASE) or on demand (import static com.x.ApiPaths.*), resolves (#80). It stayed <BASE>. Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its route follows an edit of that file (#74).",
+        "A Kotlin route whose top-level const val resolved nowhere picks it up once a file added to the package declares it, on an incremental run or under --watch (#81). It kept <NAME> until the controller changed or --clean ran. A package directory listed without finding the constant is now recorded as a dependency (<dir>/*.kt), so a .kt file added to it re-indexes the controller.",
+        "A file that stays unreadable no longer makes every incremental run do a full run's work (#82). The state remembers the files the parser could not read (unreadable_files); such a file counts as unchanged, with a warning, until it can be read, so a run with nothing else to index reports \"No files changed\" again.",
+        "The E2E Qdrant container turns healthy: its healthcheck ran wget, which the image does not ship, and now probes the port with bash's /dev/tcp, as docker-compose.yml does (#83)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.20.0",
@@ -97,20 +111,6 @@
         "Webhooks only sync on a push to the tracked branch (#16). Every validly signed delivery enqueued a sync, including GitHub's ping, other subscribed events and pushes to other branches. Now GitHub syncs on X-GitHub-Event: push, GitLab on Push Hook / Tag Push Hook, and Bitbucket on repo:push, when the pushed ref is the tracked branch (or a tag of that name). Other events answer 200 with e.g. {\"message\": \"event 'ping' ignored\"} and enqueue nothing. A delivery without the event header still syncs, as before."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.16.2",
-      "title": "The project builds with Rust 1.100.0",
-      "date": "2026-11-15",
-      "summary": "The Docker build stage moves from rust:1.99-slim-trixie to rust:1.100-slim-trixie, and a new rust-toolchain.toml pins channel = \"1.100.0\" with the rustfmt and clippy components.",
-      "highlights": [
-        "The project builds with Rust 1.100.0. The Docker build stage moves from rust:1.99-slim-trixie to rust:1.100-slim-trixie, and a new rust-toolchain.toml pins channel = \"1.100.0\" with the rustfmt and clippy components. Cargo resolves that file before the rustup default, so a local build, the workflows and the release pipeline all compile with the same compiler instead of following whatever stable the machine carries.",
-        "Every GitHub workflow installs Rust 1.100.0 explicitly (dtolnay/rust-toolchain@1.100.0) instead of the moving stable ref. The build-local-artifacts job of the release workflow now pins the toolchain before dist build, so the binaries published in a GitHub Release are compiled with 1.100.0 rather than the stable the runner happened to ship. The pin is a hand-written addition, kept out of dist init's reach by the existing allow-dirty = [\"ci\"] in dist-workspace.toml.",
-        "Nothing else changed. The full gate is green on 1.100.0 without touching a single source file: cargo fmt -- --check, cargo clippy --all-targets --all-features -- -D warnings, 1 824 unit tests, the duplication gate (0.9% exact, 1.6% near) and all 23 E2E suites.",
-        "No re-index needed. Cargo.lock only records the new package version."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
