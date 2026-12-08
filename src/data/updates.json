@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:28:52.351Z",
+  "generatedAt": "2026-12-08T17:48:14.637Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "The E2E Qdrant container turns healthy: its healthcheck ran wget, which the image does not ship, and now probes the port with bash's /dev/tcp, as docker-compose.yml does (#83)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.14.0",
+      "title": "Cargo.lock moves 13 crates to versions that fix their published advisories",
+      "date": "2026-12-08",
+      "summary": "(#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json…",
+      "highlights": [
+        "Cargo.lock moves 13 crates to versions that fix their published advisories (#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json 1.0.157, tokio 1.53.3 and url 2.5.9 (with form_urlencoded 1.2.3). Patch and minor releases only; no code changes. These advisories were not shown to be exploitable through knot-server. Release binaries are built --locked, so they ship these versions.",
+        "zip 3.0.0, with six advisories including a critical one, leaves the dependency tree (#33). It was a build dependency of utoipa-swagger-ui, which unpacks the bundled Swagger UI archive at build time; the server never used it at run time. See *Changed*.",
+        "What OSV still reports for Cargo.lock are five \"unmaintained\" notices with no fixed version, all pulled in through knot: chrono, chrono-tz, paste, rustls-pemfile and unsafe-libyaml.",
+        "SIGTERM stops the server while a /api/logs/stream client is connected (#28). The graceful shutdown waits for every open connection, and the log stream never ended, so with the /graph Logs panel open the process kept running after \"Received SIGTERM\" until the client left or a supervisor sent SIGKILL. The server now ends every log stream when shutdown starts, and exits in about 25 ms with a stream open, as it does without one."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
@@ -123,17 +137,6 @@
         "A sync requested while a repository is being indexed is no longer dropped (#17). A webhook or POST /api/repos/{id}/sync during a running job set the status to queued; when the job ended it set indexed, and the worker then dropped the queued Pull as stale. The request is now recorded on the repository and one extra job runs when the current one ends (several requests collapse into one, a re-registration's Clone superseding a Pull), including after a failed job. The status keeps showing the running job (cloning / pulling / indexing), and the repository endpoints expose resync_pending: true meanwhile. A re-registration during a running job no longer loses its Clone either.",
         "The scheduler's max-age sync runs again. KNOT_SERVER_MAX_INDEX_AGE_SECS enqueued a Pull without moving the repository to queued, so the worker dropped it as stale and overdue repositories were never re-indexed.",
         "Webhooks only sync on a push to the tracked branch (#16). Every validly signed delivery enqueued a sync, including GitHub's ping, other subscribed events and pushes to other branches. Now GitHub syncs on X-GitHub-Event: push, GitLab on Push Hook / Tag Push Hook, and Bitbucket on repo:push, when the pushed ref is the tracked branch (or a tag of that name). Other events answer 200 with e.g. {\"message\": \"event 'ping' ignored\"} and enqueue nothing. A delivery without the event header still syncs, as before."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.10.3",
-      "title": "The packaged Cargo.lock no longer references a yanked crate",
-      "date": "2026-11-15",
-      "summary": "It recorded chacha20 0.10.1, which is yanked on crates.io, so cargo publish warned about it and the published .crate carried that lock.",
-      "highlights": [
-        "The packaged Cargo.lock no longer references a yanked crate. It recorded chacha20 0.10.1, which is yanked on crates.io, so cargo publish warned about it and the published .crate carried that lock. It is now 0.10.2. Only cargo install knot-server --locked was affected, and only by the warning: chacha20 is reached through rand 0.10, which the lock records but no enabled feature uses, so no compiled code changes."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }

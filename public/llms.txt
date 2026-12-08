@@ -169,11 +169,11 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 ## Latest releases
 
 - [v1.20.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Java endpoint path built from a constant brought in by import static, single… — Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its… (2026-12-08)
+- [v0.14.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Cargo.lock moves 13 crates to versions that fix their published advisories — (#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json… (2026-12-08)
 - [v0.13.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A crafted path sent to explore can no longer rewrite the Neo4j query — GET /api/repos/{id}/explore and the /mcp explore_file tool wrote the path of their "did you mean" lookup into a Cypher string literal. (2026-12-08)
 - [v1.20.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A supported file the indexer cannot read (permissions) no longer makes every… — It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable. (2026-12-07)
 - [v1.19.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): explore_file / knot explore bind the path of their "did you mean" lookup as a… — The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every… (2026-12-06)
 - [v0.12.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Files symlinked into a cloned repository are no longer indexed — knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore… (2026-12-06)
-- [v1.18.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Discovery no longer follows symlinks (#58) — A file symlink inside the repository pointing outside it was read and indexed, so its code reached Neo4j, Qdrant and search/explore. (2026-12-05)
 
 ## Documentation
 
