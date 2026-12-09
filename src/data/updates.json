@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-08T21:44:38.254Z",
+  "generatedAt": "2026-12-09T19:49:11.243Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.22.0",
+      "title": "A Directory.Packages.props reached through a symlink, or gitignored, no longer…",
+      "date": "2026-12-09",
+      "summary": "The Central Package Management lookup accepted the nearest props file Path::is_file() found, following symlinks and ignoring the ignore rules; it now accepts only a file discovery lists, an unlisted…",
+      "highlights": [
+        "A Directory.Packages.props reached through a symlink, or gitignored, no longer supplies the package versions of a .csproj (#94). The Central Package Management lookup accepted the nearest props file Path::is_file() found, following symlinks and ignoring the ignore rules; it now accepts only a file discovery lists, an unlisted one counting as absent (the lookup goes on up the tree, or the version stays unknown).",
+        "A .csproj follows its Directory.Packages.props on incremental runs (#98). Editing only the props file left the project's versions stale until --clean; each project now records the props paths its lookup looked at as dependencies (file_dependencies), so an edit, addition or deletion of any of them re-indexes it.",
+        "The parsed props files are cached per parse run, no longer per process (#99): --watch runs, and library consumers indexing in-process, kept the versions read first until restarted.",
+        "Crate discovery lists the repository once per run instead of walking it once per Rust file (#95): with 200 Rust files and 3,000 unrelated directories, directory reads drop from 1.2 million to 18,000. It now takes the Cargo.toml files discovery lists, so a gitignored manifest no longer names a crate."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.21.0",
@@ -99,20 +113,6 @@
         "Incremental syncs keep the OVERRIDES edges of a Java/Kotlin/Groovy/C# class edited alone (knot 1.18.0). Its *Overrides* group, and its methods' *Overridden by* and *Dispatched calls* groups, were lost until a full re-index."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.18.0",
-      "title": "Discovery no longer follows symlinks (#58)",
-      "date": "2026-12-05",
-      "summary": "A file symlink inside the repository pointing outside it was read and indexed, so its code reached Neo4j, Qdrant and search/explore.",
-      "highlights": [
-        "Discovery no longer follows symlinks (#58). A file symlink inside the repository pointing outside it was read and indexed, so its code reached Neo4j, Qdrant and search/explore. Only regular files are indexed now; symlinks to files inside the repository are skipped too, as duplicates, and symlinked directories were already not traversed.",
-        "A run that wipes the repository from the databases (--clean, or a full index) deletes .knot/index_state.json first (#59). A --clean run failing after its wipe (an embedder that cannot start, a database error) left the old state on disk and the :Repository node in the graph, so every later incremental run reported \"No files changed\" over an empty index; the next run now indexes every file.",
-        ".knot/ directories are never indexed (#60). With --include-config-files, knot indexed its own index_state.json (and could index the JSON files of its model cache) and re-indexed it on every run, so an unchanged repository never reported \"No files changed\".",
-        "Re-indexing a Java/Kotlin/Groovy/C# class alone keeps its OVERRIDES edges to the unchanged supertypes it extends or implements (#61). The overrides pass only saw the files of the run, so after an incremental run the edited class lost its *Overrides* group, and its methods their *Overridden by* and *Dispatched calls* groups, until the next --clean. The pass now reads the supertypes outside the batch, their ancestors and their same-named methods from the graph (src/db/graph/supertypes.rs), within the repository. A method newly added to a supertype re-indexed alone still gains no edge from its unchanged subtypes until they are re-indexed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
