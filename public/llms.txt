@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.23.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Helm Chart.yaml that is gitignored, reached through a symlink or located… — The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a… (2026-12-10)
 - [v1.22.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Directory.Packages.props reached through a symlink, or gitignored, no longer… — The Central Package Management lookup accepted the nearest props file Path::is_file() found, following symlinks and ignoring the ignore rules; it now accepts only a file discovery lists, an unlisted… (2026-12-09)
 - [v0.15.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A registration can no longer delete the workspace, its parent or another… — The repository id is the last part of the URL, and a URL ending in /. (2026-12-09)
 - [v1.21.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Nothing from a gitignored file (#85) or read through a symlink (#86) reaches… — The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or… (2026-12-08)
 - [v1.20.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Java endpoint path built from a constant brought in by import static, single… — Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its… (2026-12-08)
 - [v0.14.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Cargo.lock moves 13 crates to versions that fix their published advisories — (#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json… (2026-12-08)
-- [v0.13.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A crafted path sent to explore can no longer rewrite the Neo4j query — GET /api/repos/{id}/explore and the /mcp explore_file tool wrote the path of their "did you mean" lookup into a Cypher string literal. (2026-12-08)
 
 ## Documentation
 

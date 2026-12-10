@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-09T21:06:21.790Z",
+  "generatedAt": "2026-12-10T20:37:44.629Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.23.0",
+      "title": "A Helm Chart.yaml that is gitignored, reached through a symlink or located…",
+      "date": "2026-12-10",
+      "summary": "The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a…",
+      "highlights": [
+        "A Helm Chart.yaml that is gitignored, reached through a symlink or located above the repository root no longer names a chart in the index (#108). The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a values file with none is indexed as plain configuration. The values and templates record the Chart.yaml candidates as dependencies, so they follow its edits.",
+        "A source file nested thousands of levels deep (an expression in 8,000 parentheses, as generated code holds) no longer aborts the whole run with a stack overflow (#109). A syntax tree deeper than 3,000 levels is refused before the recursive passes run: the file is skipped with a warning and the rest of the repository is indexed. Parse threads get a 32 MiB stack.",
+        "A bare call to an inherited method (Title()) binds through the enclosing type's base classes, as this.Title() does, instead of staying unbound or binding to a same-named method of an unrelated class (#101); the same holds for Java, Kotlin and Groovy. this.field.M() resolves through the field's declared type like field.M() (#102). base.M() and this.M() in a nested type walk that type's own hierarchy, not the outer type's (#104).",
+        "Leaf() and super().__init__() reach the nearest inherited __init__ however many levels up (#106), and a ClassName() call keeps its __init__ redirect when only the calling file is re-indexed (#103)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.22.0",
@@ -97,20 +111,6 @@
         "An endpoint path built from a constant of another file follows an incremental edit of that file alone (#74). The state file now records, for each file whose endpoint paths use constants of other files, every file they were looked up in (file_dependencies), and an unchanged file is re-indexed when one of them is modified, added or deleted.",
         "Java records are indexed as classes, with their implements clause, so IMPLEMENTS and OVERRIDES edges link them and explore/search/callers list them (#75). Only their methods were indexed.",
         "Moving a file to another directory keeps the edges from unchanged callers (#76). A move is a deletion plus an addition, and edges into deleted files were dropped; they are now captured too and re-pointed at the entity with the same FQN, kind and signature in a file the run indexed. This covers files whose FQNs do not depend on their path (C, a Kotlin file moved within its package)."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.19.0",
-      "title": "explore_file / knot explore bind the path of their \"did you mean\" lookup as a…",
-      "date": "2026-12-06",
-      "summary": "The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every…",
-      "highlights": [
-        "explore_file / knot explore bind the path of their \"did you mean\" lookup as a Cypher parameter (#71). The path was written into a string literal of the query, so a filename with an apostrophe (it's_util.py) got no candidates, and a crafted path could rewrite the query: one explore call deleted every entity of every repository. The MCP tool takes that path from the model, so indexed content could trigger it. Every version since v1.5.1 is affected; upgrading is recommended.",
-        "The index state records the hash of each file as the parser read it, instead of reading every parsed file again once the run ends (#66). A file deleted during a run (a checkout, an editor's temporary file) made the run exit 1 at \"Updating index state\" after everything was ingested; it is now removed by the next run. A file edited during a run recorded its new hash over its old entities, so its edit was never indexed; the next run now re-indexes it.",
-        "Re-indexing a C# class alone keeps its EXTENDS, IMPLEMENTS and OVERRIDES edges to unchanged base classes and interfaces (#67). Type references resolved by name only kept candidates of a known type kind, and only the batch's kinds were known, so a supertype outside the batch was dropped; Java and Kotlin escaped through their import resolution. Type-like entities read from the graph now carry their kind (EntityMappings::type_kinds), which also lets such references resolve to dependency repositories.",
-        "knot deps / list_repo_dependencies follow the build manifests (#68). A dependency removed from a manifest kept its DEPENDS_ON edge, even after --clean; the next run of the consumer now deletes the edges its declarations no longer resolve to."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
