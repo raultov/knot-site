@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:37:44.629Z",
+  "generatedAt": "2026-12-10T22:15:50.632Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "Leaf() and super().__init__() reach the nearest inherited __init__ however many levels up (#106), and a ClassName() call keeps its __init__ redirect when only the calling file is re-indexed (#103)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.16.0",
+      "title": "A local source inside the workspace is no longer deleted",
+      "date": "2026-12-10",
+      "summary": "A working tree or bare repository registered from <workspace>/<id>, which is the repository's own directory there, was wiped with its .git history by the first job, before the copy's same-path guard…",
+      "highlights": [
+        "A local source inside the workspace is no longer deleted (#37). A working tree or bare repository registered from <workspace>/<id>, which is the repository's own directory there, was wiped with its .git history by the first job, before the copy's same-path guard ran. A source anywhere inside that directory was wiped the same way. Registration now answers 400 for a local source that is, or lies inside, <workspace>/<id>, or is the workspace itself. Jobs check this before taking the lock and again once they hold it, so a source moved into place while a job waited is caught too. A cleanup (the failure of a never-indexed repository, a delete) leaves such a directory in place. Directories are compared by identity (device and inode), so a symlinked or relative spelling of the workspace, a letter case that a case-insensitive file system ignores, or a bind mount does not hide the overlap.",
+        "An empty webhook_secret is no secret (#38). \"webhook_secret\": \"\" was stored as the secret, so anyone could trigger syncs with an empty X-Gitlab-Token, or with an HMAC keyed with \"\". Registration now answers 400 for a secret that is empty or only whitespace. A blank secret stored by an earlier version counts as none: has_webhook_secret is false and deliveries get 401.",
+        "A local source that holds the workspace is mirrored once (#39). With KNOT_WORKSPACE_DIR inside a registered local source, the mirror lay inside the source it copied. The copy walked into its own output until the path got too long, which left hundreds of copies of every file, the registry and the locks among them, and as many duplicate entities. The sync now skips the workspace and prunes a copy an earlier version left in the mirror.",
+        "Webhook deliveries of up to 25 MiB are accepted (#41). axum's default limit answered 413 to a push over 2 MiB, so a push of thousands of commits or files was never synced. GitHub sends payloads of up to 25 MB. The other routes keep the 2 MiB limit. Since a body is unauthenticated until its HMAC is checked, the larger limit comes with three bounds: Anyone who knows a repository id can still hold the turns by stalling, so the README advises a reverse proxy that buffers request bodies in front of a public webhook route."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -125,18 +139,6 @@
         "A repository left pending by a full job queue is picked up on the next scheduler tick (#21). When a job ended with a sync pending and the queue was full, the repository stayed pending with resync_pending: true until the stale-lock timeout (1 h by default) or another sync, because the scheduler only picked it up when no lock file existed, and every job leaves its lock file behind. It now picks it up when no worker holds the lock.",
         "Idle repositories are no longer re-indexed on every scheduler tick (#22). Once the lock file of a repository's last job was older than KNOT_SERVER_STALE_LOCK_TIMEOUT_SECS, the stale-lock recovery treated it as orphaned and enqueued a sync on every tick, ignoring KNOT_SERVER_MAX_INDEX_AGE_SECS. Only a repository still in cloning / pulling / indexing can have an orphaned lock now; it is re-queued with the same compare-and-set and Clone/Pull choice as the stuck-repository check. With the defaults (poll interval and max age both 24 h) this matched the daily re-index, so it was only visible with a shorter poll interval.",
         "Incremental syncs keep the OVERRIDES edges of a Java/Kotlin/Groovy/C# class edited alone (knot 1.18.0). Its *Overrides* group, and its methods' *Overridden by* and *Dispatched calls* groups, were lost until a full re-index."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.11.1",
-      "title": "Agent skills are now three admin skills in the Agent Skills format",
-      "date": "2026-11-28",
-      "summary": "Code exploration goes through the MCP endpoint (/mcp), so the curl-based skills that duplicated it (search, callers, explore, deps, workflows), the raw-subgraph graph skill and the…",
-      "highlights": [
-        "Agent skills are now three admin skills in the Agent Skills format. Code exploration goes through the MCP endpoint (/mcp), so the curl-based skills that duplicated it (search, callers, explore, deps, workflows), the raw-subgraph graph skill and the Cursor/Copilot/system-prompt variants are removed. What /mcp cannot do (it is read-only) is covered by skills/<name>/SKILL.md with name and description frontmatter, so agents only load a skill when they need it",
-        "New installer scripts/install-admin-skills.sh, which also upgrades old installations. Run without options, it finds every installation, its own or the old .knot-server-agent-skills.sh's (OpenCode, Claude Code, Gemini CLI, ~/.agents/skills), and upgrades it in place. It writes the new skills where the old ones were and deletes the old knot-server-* skills. It also deletes the /index command files, the flat .md copies and the .knot-server-agent-skills/ directory, but only when their content shows the knot-server installer created them. It removes the old installer's knot-server-* entries from opencode.json, after a timestamped backup, because they would override the new skills. With nothing to upgrade it installs into ~/.agents/skills (Codex, Cursor, Gemini CLI, Copilot, OpenCode) and ~/.claude/skills (Claude Code). If an OpenCode permission rule denies knot-server-* skills, it asks whether to allow them (adapting the rule, or adding an allow rule after a broader one), remove the rule, or keep it (--permissions allow|remove|keep answers without asking; without a terminal the rule is kept). opencode.json is only rewritten when it is strict JSON, after a backup. --dry-run previews the changes; --global, --project and --dir choose the targets explicitly; --uninstall removes everything. .knot-server-agent-skills.sh now only prints how to migrate. The base64 bundle and its generator, the tarball and per-file installers, the .knot-server-agent-skills/ copy and the Gemini /index TOML command are removed from the repository: Gemini CLI reads Agent Skills directly."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
