@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-12-10T22:15:50.632Z",
+  "generatedAt": "2026-12-11T17:23:22.725Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.16.1",
+      "title": "Clean sync: POST /api/repos/{id}/sync?clean=true",
+      "date": "2026-12-11",
+      "summary": "It rebuilds a repository's index from scratch on its existing checkout.",
+      "highlights": [
+        "Clean sync: POST /api/repos/{id}/sync?clean=true (#44). It rebuilds a repository's index from scratch on its existing checkout. The job fetches the checkout (or mirrors a local source) as a sync does, and only once that has succeeded deletes the repository's entities from Neo4j and Qdrant and indexes every file. Re-registering, the earlier way to rebuild, clones again and needs the original webhook_secret, which the API never returns. A clean sync keeps the registration, the secret included. In a cluster, enable the flag only once every node runs this version: an older node drops a pending clean sync when it rewrites the registry, and the job then runs as a plain sync.",
+        "A sync that meets a held repository lock is no longer left queued for ever (#43). When the worker claimed a job while another node or process held the repository's lock, as another node does just after finishing its own job, it moved the repository back to queued and dropped the job. Nothing enqueued it again, and every later sync or push answered \"already queued\", until a restart. The job is now enqueued again once the lock is released. A node that starts while a queued repository's lock is held does the same, where it used to leave it queued.",
+        "The README's upgrade notes for knot 1.22.0 and v0.16.0 advise a clean sync instead of re-registering."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.23.0",
@@ -127,20 +140,6 @@
         "Moving a file to another directory keeps the edges from unchanged callers (#76). A move is a deletion plus an addition, and edges into deleted files were dropped; they are now captured too and re-pointed at the entity with the same FQN, kind and signature in a file the run indexed. This covers files whose FQNs do not depend on their path (C, a Kotlin file moved within its package)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.12.0",
-      "title": "Files symlinked into a cloned repository are no longer indexed",
-      "date": "2026-12-06",
-      "summary": "knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore…",
-      "highlights": [
-        "Files symlinked into a cloned repository are no longer indexed (knot 1.18.0, #23). knot followed a file symlink, so a repository could link to a file outside it (/etc/passwd, another repository's mirror under KNOT_WORKSPACE_DIR) and its content came back from search and explore over REST and /mcp. Local-path repositories were already safe, since the local sync skips symlinks; clones were not. Now only regular files are indexed, and symlinks to files inside the repository are skipped as duplicates. Content indexed through a symlink before the upgrade stays searchable until its repository's next sync, which removes it (verified: index with 0.11.1, restart on this version against the same stores, POST /api/repos/{id}/sync without re-registering). After upgrading, sync every repository instead of waiting for the max-age re-index.",
-        "A repository left pending by a full job queue is picked up on the next scheduler tick (#21). When a job ended with a sync pending and the queue was full, the repository stayed pending with resync_pending: true until the stale-lock timeout (1 h by default) or another sync, because the scheduler only picked it up when no lock file existed, and every job leaves its lock file behind. It now picks it up when no worker holds the lock.",
-        "Idle repositories are no longer re-indexed on every scheduler tick (#22). Once the lock file of a repository's last job was older than KNOT_SERVER_STALE_LOCK_TIMEOUT_SECS, the stale-lock recovery treated it as orphaned and enqueued a sync on every tick, ignoring KNOT_SERVER_MAX_INDEX_AGE_SECS. Only a repository still in cloning / pulling / indexing can have an orphaned lock now; it is re-queued with the same compare-and-set and Clone/Pull choice as the stuck-repository check. With the defaults (poll interval and max age both 24 h) this matched the daily re-index, so it was only visible with a shorter poll interval.",
-        "Incremental syncs keep the OVERRIDES edges of a Java/Kotlin/Groovy/C# class edited alone (knot 1.18.0). Its *Overrides* group, and its methods' *Overridden by* and *Dispatched calls* groups, were lost until a full re-index."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
   ]
 }
