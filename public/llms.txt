@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.24.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): An inherited call binds to the base class of the caller's own package or… — Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name… (2026-12-12)
 - [v0.16.1 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Clean sync: POST /api/repos/{id}/sync?clean=true — It rebuilds a repository's index from scratch on its existing checkout. (2026-12-11)
 - [v1.23.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Helm Chart.yaml that is gitignored, reached through a symlink or located… — The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a… (2026-12-10)
 - [v0.16.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A local source inside the workspace is no longer deleted — A working tree or bare repository registered from <workspace>/<id>, which is the repository's own directory there, was wiped with its .git history by the first job, before the copy's same-path guard… (2026-12-10)
 - [v1.22.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Directory.Packages.props reached through a symlink, or gitignored, no longer… — The Central Package Management lookup accepted the nearest props file Path::is_file() found, following symlinks and ignoring the ignore rules; it now accepts only a file discovery lists, an unlisted… (2026-12-09)
 - [v0.15.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A registration can no longer delete the workspace, its parent or another… — The repository id is the last part of the URL, and a URL ending in /. (2026-12-09)
-- [v1.21.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Nothing from a gitignored file (#85) or read through a symlink (#86) reaches… — The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or… (2026-12-08)
 
 ## Documentation
 

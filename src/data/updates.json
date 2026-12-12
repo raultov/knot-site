@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-11T17:23:22.725Z",
+  "generatedAt": "2026-12-12T01:03:47.439Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.24.0",
+      "title": "An inherited call binds to the base class of the caller's own package or…",
+      "date": "2026-12-12",
+      "summary": "Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name…",
+      "highlights": [
+        "An inherited call binds to the base class of the caller's own package or namespace, never to a same-named base class of another package or language (#118). Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name, and a simple type name resolves in the scopes enclosing the referencing entity first (qa.two.Page extends Base → qa.two.Base). This also gives Groovy and C# the EXTENDS edges they lost when two packages declared the same base class name.",
+        "After an incremental run, a workload's REFERENCES edge points to the ConfigMap or Secret of its own repository, not to a --dependencies repository's resource with the same namespace, kind and name (#119). A local entity now wins its FQN over a dependency's whatever order the graph returns them; this applies to every FQN-based binding, not only K8s.",
+        "--clean on a repository with no supported file left deletes its entities from Neo4j and Qdrant (#117); the run stopped at \"No supported source files found.\" before its wipe. Without --clean and without a state file, such a run still changes nothing.",
+        "knot-indexer stops with Error: Repository path '…' does not exist (or is not a directory) and exit code 1 for a wrong --repo-path, instead of indexing nothing and reporting success (#121). knot and knot-mcp report configuration and startup errors as Error: … with exit code 1 instead of panicking with exit code 101 (#120)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.16.1",
@@ -126,20 +140,6 @@
         "A cloned repository with a corrupt .knot/index_state.json syncs again (knot 1.19.0). Every sync used to fail with \"Failed to deserialize index state JSON\" until the repository was re-registered. The run now indexes every file and writes the state again, as local repositories already did."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.20.0",
-      "title": "A supported file the indexer cannot read (permissions) no longer makes every…",
-      "date": "2026-12-07",
-      "summary": "It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable.",
-      "highlights": [
-        "A supported file the indexer cannot read (permissions) no longer makes every incremental run exit 1 with \"Failed to read file for hashing\" before indexing anything (#73). It is classified as changed, and the parser skips it with a warning, as a --clean run does: the other changes are indexed, its entities are removed, and it is indexed again once readable. The parser used to skip unreadable files silently; it now logs a warning naming the file.",
-        "An endpoint path built from a constant of another file follows an incremental edit of that file alone (#74). The state file now records, for each file whose endpoint paths use constants of other files, every file they were looked up in (file_dependencies), and an unchanged file is re-indexed when one of them is modified, added or deleted.",
-        "Java records are indexed as classes, with their implements clause, so IMPLEMENTS and OVERRIDES edges link them and explore/search/callers list them (#75). Only their methods were indexed.",
-        "Moving a file to another directory keeps the edges from unchanged callers (#76). A move is a deletion plus an addition, and edges into deleted files were dropped; they are now captured too and re-pointed at the entity with the same FQN, kind and signature in a file the run indexed. This covers files whose FQNs do not depend on their path (C, a Kotlin file moved within its package)."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     }
   ]
 }
