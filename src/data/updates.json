@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-12T08:56:00.594Z",
+  "generatedAt": "2026-12-12T11:06:09.048Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.24.2",
+      "title": "Each stage has its own percentage, from 0 to 100% (#124)",
+      "date": "2026-12-12",
+      "summary": "IndexingProgress gains stage_percent (files parsed while Parsing, entities written while Ingesting, relationships created while ResolvingReferences), relationships_created and total_relationships…",
+      "highlights": [
+        "Each stage has its own percentage, from 0 to 100% (#124). IndexingProgress gains stage_percent (files parsed while Parsing, entities written while Ingesting, relationships created while ResolvingReferences), relationships_created and total_relationships; percent_complete keeps its bands and never decreases. IndexingProgress and IndexingStage implement Default.",
+        "A batch's entities are counted once Qdrant and Neo4j hold them, not when the ingester receives the batch, so 1573/1573 is logged after the last write. The stage turns Ingesting as soon as every file is parsed, and the parse task no longer sets it after parsing, where it could overwrite ResolvingReferences.",
+        "Relationships are counted before the first is written and created in chunks of 5,000 per UNWIND (RELATIONSHIP_CHUNK_SIZE), types in label order; UpsertExt::upsert_relationships_with_progress reports each chunk, and resolve_and_save_relationships_with_progress feeds the tracker. upsert_relationships and resolve_and_save_relationships keep their signatures.",
+        "[Progress] lines put the stage and its percentage first, with a text bar ([Progress] [my-repo] entities █████████░ 97.6% — 1536/1573 (batch #24)), and are logged under the tracing target knot::pipeline::progress (PROGRESS_TARGET). A line marks the end of parsing, one follows each batch written and each relationship chunk, and a complete line closes the run with every counter. Ingesting batch of N entities…, Upserted N vectors into Qdrant, Upserted N entity nodes into Neo4j, Batch ingestion complete, Embedding N entities… and Embedding complete — N vectors produced move to DEBUG (RUST_LOG=info,knot=debug brings them back)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.24.1",
@@ -97,20 +111,6 @@
         "A Rust repository with two directory symlinks to itself no longer stalls the worker (knot 1.21.0, #36). Crate discovery followed the links level after level, so the job never ended, and as the worker runs one job at a time, no other repository was indexed and the server could not shut down until it was killed."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.21.0",
-      "title": "Nothing from a gitignored file (#85) or read through a symlink (#86) reaches…",
-      "date": "2026-12-08",
-      "summary": "The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or…",
-      "highlights": [
-        "Nothing from a gitignored file (#85) or read through a symlink (#86) reaches the index any more. The lookup of route constants declared in other files read the JVM layout path (<source root>/<package>/ApiPaths.java) and listed Kotlin package directories straight from disk, so a gitignored or symlinked constants file, or a symlinked package directory, put its values into endpoint names, FQNs, docstrings and embedded text although knot files did not list it. The lookup now reads only the files of the batch and those file discovery lists (http_endpoints/repo_files.rs); such a route keeps its <expression> placeholder. The application configuration read for HTTP client linking had the same gap (a gitignored application-local.yml supplied base URL hosts) and is now listed through discovery too.",
-        "A Rust repository with two directory symlinks pointing back at an ancestor no longer stalls the indexer (#87). The Cargo.toml walk of crate discovery followed directory symlinks with no visited set and branched at every level; it now skips symlinks, as file discovery does.",
-        "A JavaScript file re-indexed alone keeps its REFERENCES_DOM and USES_CSS_CLASS edges to the HTML ids and CSS classes of unchanged files (#88). The resolver only knew the kinds of types read from the graph, and the kind-exact web resolution dropped every other candidate; HTML ids and CSS classes now keep their kind (EntityMappings::target_kinds).",
-        "this.m() bound to a method of a grandparent class survives an incremental run that re-indexes only the subclass (#89). The hierarchy walk knew only the batch's extends clauses and stopped at the unchanged parent, leaving the call to a homonym or to nobody; the graph's EXTENDS edges now seed the resolver's extends_map, the batch's replacing those of the types it re-parsed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
