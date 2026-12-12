@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-12-12T01:03:47.439Z",
+  "generatedAt": "2026-12-12T08:56:00.594Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.24.1",
+      "title": "A member of a nested class is enclosed by the innermost class, and its FQN…",
+      "date": "2026-12-12",
+      "summary": "execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling…",
+      "highlights": [
+        "A member of a nested class is enclosed by the innermost class, and its FQN carries every class around it, in Java, Kotlin and Python (#115). execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling WorkerBase.run, and Worker CONTAINS it. A nested Python class is qualified the same way (Outer.Worker, was Worker). Groovy keeps its own scopes and C# its ancestor walk.",
+        "run_java_e2e.sh Test 79, run_kotlin_e2e.sh Test 37 and run_python_e2e.sh Test 34 check FQNs, enclosing classes, CALLS and CONTAINS on a full index and after re-indexing the nested classes' file alone; each fails against 1.24.0 and passes now, as does the reproduction script of the issue. tests/lib/scratch_repo.sh gains scratch_edges.",
+        "Members of nested classes change FQN (Outer.method → Outer.Inner.method): re-index Java, Kotlin and Python repositories with --clean, and query those members by their new name."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.24.0",
@@ -96,20 +109,6 @@
         "A Rust repository with two directory symlinks pointing back at an ancestor no longer stalls the indexer (#87). The Cargo.toml walk of crate discovery followed directory symlinks with no visited set and branched at every level; it now skips symlinks, as file discovery does.",
         "A JavaScript file re-indexed alone keeps its REFERENCES_DOM and USES_CSS_CLASS edges to the HTML ids and CSS classes of unchanged files (#88). The resolver only knew the kinds of types read from the graph, and the kind-exact web resolution dropped every other candidate; HTML ids and CSS classes now keep their kind (EntityMappings::target_kinds).",
         "this.m() bound to a method of a grandparent class survives an incremental run that re-indexes only the subclass (#89). The hierarchy walk knew only the batch's extends clauses and stopped at the unchanged parent, leaving the call to a homonym or to nobody; the graph's EXTENDS edges now seed the resolver's extends_map, the batch's replacing those of the types it re-parsed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.20.1",
-      "title": "A Java endpoint path built from a constant brought in by import static, single…",
-      "date": "2026-12-08",
-      "summary": "Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its…",
-      "highlights": [
-        "A Java endpoint path built from a constant brought in by import static, single (import static com.x.ApiPaths.BASE) or on demand (import static com.x.ApiPaths.*), resolves (#80). It stayed <BASE>. Static imports are kept apart from type imports (ImportScope::static_imports, static_wildcards), so call resolution is unchanged, and the constants file is a dependency of the controller, so its route follows an edit of that file (#74).",
-        "A Kotlin route whose top-level const val resolved nowhere picks it up once a file added to the package declares it, on an incremental run or under --watch (#81). It kept <NAME> until the controller changed or --clean ran. A package directory listed without finding the constant is now recorded as a dependency (<dir>/*.kt), so a .kt file added to it re-indexes the controller.",
-        "A file that stays unreadable no longer makes every incremental run do a full run's work (#82). The state remembers the files the parser could not read (unreadable_files); such a file counts as unchanged, with a warning, until it can be read, so a run with nothing else to index reports \"No files changed\" again.",
-        "The E2E Qdrant container turns healthy: its healthcheck ran wget, which the image does not ship, and now probes the port with bash's /dev/tcp, as docker-compose.yml does (#83)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
