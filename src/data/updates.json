@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-12T20:57:51.570Z",
+  "generatedAt": "2026-12-13T12:51:18.777Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.18.0",
+      "title": "A clean sync keeps the calls other repositories make into the repository",
+      "date": "2026-12-13",
+      "summary": "A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it.",
+      "highlights": [
+        "A clean sync keeps the calls other repositories make into the repository (#54). A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it. Callers of the library lost those rows until each consumer was rebuilt, and nothing said they were missing.",
+        "DELETE /api/repos/{id} during a running job leaves nothing behind (#52). The DELETE cleaned the stores and the directory while the job kept writing. The job then failed to record its result, and since the repository had been indexed before, kept everything it wrote: entities, the :Repository node, points and the local directory stayed behind.",
+        "GET /api/health reports an unreachable Neo4j or Qdrant (#53). It answered 200 with \"status\": \"ok\" whatever the state of the stores, though the README said it checked them.",
+        "knot 1.25.0 (#54), from 1.24.2. Read the README's upgrade note before upgrading. Clean-sync each consumer of a library once, to recover the calls an earlier clean sync of the library dropped, and Java and Python repositories for knot#126 and knot#127; the next sync re-indexing a calling file also fixes its calls. The lifecycle suite's Test AC checks a consumer's calls through two clean syncs of its library. Test AB checks the knot#126 and knot#127 cases; on 0.17.0 all four of those checks fail."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.25.0",
@@ -123,20 +137,6 @@
         "Nothing from a gitignored file, or read through a symlink, reaches the index any more (knot 1.21.0 and 1.22.0, #36). In a cloned checkout, a route constant read through a symlink, or from a file .gitignore keeps out of git but a sync left in place, went into endpoint names; a gitignored application-local.yml gave HTTP clients their base URL; and a symlinked or gitignored Directory.Packages.props gave a .csproj its package versions. These now stay unresolved (GET /<ApiPaths.BASE>/x, version unknown) or come from the files git tracks.",
         "A count or period of 0 is rejected at startup (#35). KNOT_SERVER_QUEUE_CAPACITY=0 made the server panic at startup, KNOT_SERVER_POLL_INTERVAL_SECS=0 made the scheduler panic, which stopped the periodic re-index and the stale-lock recovery, KNOT_SERVER_BATCH_SIZE=0 made every job panic, and KNOT_SERVER_INGEST_CONCURRENCY=0 made every job hang at 90%, with the repository left in indexing. Each now stops the server at startup with exit code 2 and <VARIABLE> must be 1 or more. KNOT_SERVER_STUCK_CHECK_INTERVAL_SECS and KNOT_SERVER_LOG_BUFFER_LINES, which already rejected 0, now give the same message.",
         "A Rust repository with two directory symlinks to itself no longer stalls the worker (knot 1.21.0, #36). Crate discovery followed the links level after level, so the job never ended, and as the worker runs one job at a time, no other repository was indexed and the server could not shut down until it was killed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.14.0",
-      "title": "Cargo.lock moves 13 crates to versions that fix their published advisories",
-      "date": "2026-12-08",
-      "summary": "(#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json…",
-      "highlights": [
-        "Cargo.lock moves 13 crates to versions that fix their published advisories (#32): cookie 0.18.3, ctutils 0.4.4, h2 0.4.16, quinn-proto 0.11.19, quinn-udp 0.5.16, rustix 1.1.6, rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots and webpki-root-certs 1.0.10, serde_json 1.0.157, tokio 1.53.3 and url 2.5.9 (with form_urlencoded 1.2.3). Patch and minor releases only; no code changes. These advisories were not shown to be exploitable through knot-server. Release binaries are built --locked, so they ship these versions.",
-        "zip 3.0.0, with six advisories including a critical one, leaves the dependency tree (#33). It was a build dependency of utoipa-swagger-ui, which unpacks the bundled Swagger UI archive at build time; the server never used it at run time. See *Changed*.",
-        "What OSV still reports for Cargo.lock are five \"unmaintained\" notices with no fixed version, all pulled in through knot: chrono, chrono-tz, paste, rustls-pemfile and unsafe-libyaml.",
-        "SIGTERM stops the server while a /api/logs/stream client is connected (#28). The graceful shutdown waits for every open connection, and the log stream never ended, so with the /graph Logs panel open the process kept running after \"Received SIGTERM\" until the client left or a supervisor sent SIGKILL. The server now ends every log stream when shutdown starts, and exits in about 25 ms with a stream open, as it does without one."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
