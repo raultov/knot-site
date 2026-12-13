@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-13T12:51:18.777Z",
+  "generatedAt": "2026-12-13T20:13:21.121Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.25.1",
+      "title": "knot files / list_files with an absolute glob under the current directory…",
+      "date": "2026-12-13",
+      "summary": "A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing…",
+      "highlights": [
+        "knot files / list_files with an absolute glob under the current directory ($PWD/src/*.py) matched no file unless KNOT_REPO_PATH was set, and knot explore missed the absolute path of a file deleted since it was indexed (#128). A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing path, through a symlinked directory too.",
+        "The initialize response advertised websiteUrl https://github.com/anomalyco/knot; it is now the package repository, https://github.com/raultov/knot (#129).",
+        "max_results, max_targets and max_depth given as an integral float (1000.0) or an integer beyond i64 were taken for absent: the default applied, with no notice (#130). They are now read as integers (mcp_tools::integer_arg / count_arg) and clamped with the usual notice. A value that is not an integer (2.5, \"5\") still takes the default.",
+        "search_hybrid_context, find_callers, explore_file, list_files and list_endpoints declared repo_name as a string only, so a client validating arguments against the schema rejected the array form the server accepts (#131). KnotMcpHandler::tools() now declares it as a name, an array of names or null (anyOf), the length bounds applying to every name, and the descriptions mention the array form. knot-server serves the same list."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.18.0",
@@ -97,20 +111,6 @@
         "The README's upgrade notes for knot 1.22.0 and v0.16.0 advise a clean sync instead of re-registering."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.23.0",
-      "title": "A Helm Chart.yaml that is gitignored, reached through a symlink or located…",
-      "date": "2026-12-10",
-      "summary": "The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a…",
-      "highlights": [
-        "A Helm Chart.yaml that is gitignored, reached through a symlink or located above the repository root no longer names a chart in the index (#108). The chart of a values file or template was found by walking up the filesystem with plain reads; it is now the nearest Chart.yaml discovery lists, looked for up to the repository root only, and a values file with none is indexed as plain configuration. The values and templates record the Chart.yaml candidates as dependencies, so they follow its edits.",
-        "A source file nested thousands of levels deep (an expression in 8,000 parentheses, as generated code holds) no longer aborts the whole run with a stack overflow (#109). A syntax tree deeper than 3,000 levels is refused before the recursive passes run: the file is skipped with a warning and the rest of the repository is indexed. Parse threads get a 32 MiB stack.",
-        "A bare call to an inherited method (Title()) binds through the enclosing type's base classes, as this.Title() does, instead of staying unbound or binding to a same-named method of an unrelated class (#101); the same holds for Java, Kotlin and Groovy. this.field.M() resolves through the field's declared type like field.M() (#102). base.M() and this.M() in a nested type walk that type's own hierarchy, not the outer type's (#104).",
-        "Leaf() and super().__init__() reach the nearest inherited __init__ however many levels up (#106), and a ClassName() call keeps its __init__ redirect when only the calling file is re-indexed (#103)."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",

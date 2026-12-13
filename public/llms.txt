@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.25.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): knot files / list_files with an absolute glob under the current directory… — A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing… (2026-12-13)
 - [v0.18.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A clean sync keeps the calls other repositories make into the repository — A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it. (2026-12-13)
 - [v1.25.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A full run of a repository (--clean, or no state on disk) no longer deletes the… — The run deletes every entity of the repository and the consumers are not re-indexed, so a consumer's CALLS into a library vanished until the consumer itself ran with --clean. (2026-12-12)
 - [v1.24.2 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Each stage has its own percentage, from 0 to 100% (#124) — IndexingProgress gains stage_percent (files parsed while Parsing, entities written while Ingesting, relationships created while ResolvingReferences), relationships_created and total_relationships… (2026-12-12)
 - [v1.24.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A member of a nested class is enclosed by the innermost class, and its FQN… — execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling… (2026-12-12)
 - [v1.24.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): An inherited call binds to the base class of the caller's own package or… — Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name… (2026-12-12)
-- [v0.17.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Progress per stage — With knot 1.24.2, each stage of a run has its own percentage. (2026-12-12)
 
 ## Documentation
 
