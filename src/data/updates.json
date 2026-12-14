@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-13T20:13:21.121Z",
+  "generatedAt": "2026-12-14T19:52:51.399Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.26.0",
+      "title": "Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and…",
+      "date": "2026-12-14",
+      "summary": "When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity).",
+      "highlights": [
+        "Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and repository names and file paths may contain :: repository a with file x:f.c and repository a:x with file f.c gave their entities the same UUIDs and Qdrant point ids, so indexing one took over the other's entities and its --clean deleted them (#133). When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity). Every other entity keeps the UUID it always had.",
+        "--ingest-concurrency 0 (or KNOT_INGEST_CONCURRENCY=0) waited forever for an ingestion permit, and --batch-size 0 (or KNOT_BATCH_SIZE=0) panicked creating the pipeline's channels, both after an incremental run had deleted the modified files' entities (#134). Both values are now rejected at startup with a message naming the option (must be at least 1). A library caller building its own Config gets the same refusal before the run deletes anything.",
+        "An incremental run re-parsing only a nested module's pom.xml made that module the repository's identity, so the consumers of the root artifact lost their DEPENDS_ON edge (#135). The run now ranks the manifests it re-parsed together with the ProjectIdentity entities the graph holds for the others, and picks what a full run picks.",
+        "A run with no file changed returned before cross-repository linking, so re-indexing either side did not recreate a missing DEPENDS_ON edge, despite the \"The graph is stale: re-index either side\" hint (#136). That run now links the dependencies both ways from the identity and declarations stored in the graph."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.25.1",
@@ -68,20 +82,6 @@
         "A member of a nested class is enclosed by the innermost class, and its FQN carries every class around it, in Java, Kotlin and Python (#115). execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling WorkerBase.run, and Worker CONTAINS it. A nested Python class is qualified the same way (Outer.Worker, was Worker). Groovy keeps its own scopes and C# its ancestor walk.",
         "run_java_e2e.sh Test 79, run_kotlin_e2e.sh Test 37 and run_python_e2e.sh Test 34 check FQNs, enclosing classes, CALLS and CONTAINS on a full index and after re-indexing the nested classes' file alone; each fails against 1.24.0 and passes now, as does the reproduction script of the issue. tests/lib/scratch_repo.sh gains scratch_edges.",
         "Members of nested classes change FQN (Outer.method → Outer.Inner.method): re-index Java, Kotlin and Python repositories with --clean, and query those members by their new name."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.24.0",
-      "title": "An inherited call binds to the base class of the caller's own package or…",
-      "date": "2026-12-12",
-      "summary": "Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name…",
-      "highlights": [
-        "An inherited call binds to the base class of the caller's own package or namespace, never to a same-named base class of another package or language (#118). Java and Groovy members now root the hierarchy walk at their own type's FQN (read from the member's FQN), the walk follows the types the EXTENDS edges resolve to instead of the parent's bare name, and a simple type name resolves in the scopes enclosing the referencing entity first (qa.two.Page extends Base → qa.two.Base). This also gives Groovy and C# the EXTENDS edges they lost when two packages declared the same base class name.",
-        "After an incremental run, a workload's REFERENCES edge points to the ConfigMap or Secret of its own repository, not to a --dependencies repository's resource with the same namespace, kind and name (#119). A local entity now wins its FQN over a dependency's whatever order the graph returns them; this applies to every FQN-based binding, not only K8s.",
-        "--clean on a repository with no supported file left deletes its entities from Neo4j and Qdrant (#117); the run stopped at \"No supported source files found.\" before its wipe. Without --clean and without a state file, such a run still changes nothing.",
-        "knot-indexer stops with Error: Repository path '…' does not exist (or is not a directory) and exit code 1 for a wrong --repo-path, instead of indexing nothing and reporting success (#121). knot and knot-mcp report configuration and startup errors as Error: … with exit code 1 instead of panicking with exit code 101 (#120)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
