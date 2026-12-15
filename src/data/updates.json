@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T19:48:12.359Z",
+  "generatedAt": "2026-12-15T20:15:17.920Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "<script src> and <link rel=\"stylesheet\" href> never produced their IMPORTS_SCRIPT / IMPORTS_STYLESHEET edges: the raw path was looked up as an FQN (#142). The path is now taken from the page's directory, and a root-relative one (/js/app.js) from that directory and each one above it up to the repository root. The import links to the first entity of that file, its <module> entity when it has one, and URLs link nothing. A page records the files it imports, so it is re-indexed when one of them changes or is added."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.20.0",
+      "title": "knot 1.27.0",
+      "date": "2026-12-15",
+      "summary": ", from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page.",
+      "highlights": [
+        "knot 1.27.0, from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page.",
+        "A repository's .git registered by path gets the name of the directory holding it (#59): /home/dev/monorepo/.git gets the id monorepo, where it got an empty id and 400. It is cloned like a bare repository, so registering it with a branch indexes that branch's commits only, without the working tree's checked-out branch or uncommitted edits, and the change check syncs it when the branch moves. It shares the working tree's id, so the two registrations replace each other. A working tree registered by its own path is still mirrored as it is on disk, whatever branch it has checked out: there branch only filters webhook pushes. The README says so and drops the branch from its local-source example.",
+        "A webhook push to a tag named like the tracked branch synced the repository (#58), and so did a push to a branch named like a tracked tag: both answered 202 and ran a sync that changed nothing. The webhook now reads what the checkout tracks, as a sync does: refs/heads/<branch> for a branch clone, refs/tags/<branch> for a tag clone. A push to the other ref answers 200 with an \"ignored\" message. Bitbucket changes are matched on their new.type too. Before the first clone, and for a local source's mirror, either ref still syncs.",
+        "Lifecycle Test AF: a signed push to refs/tags/main on a repository cloned on the branch main, and to refs/heads/v1 on one cloned on the tag v1, answer 200 and enqueue nothing; a push to each tracked ref syncs it."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -124,20 +138,6 @@
         "Clean sync: POST /api/repos/{id}/sync?clean=true (#44). It rebuilds a repository's index from scratch on its existing checkout. The job fetches the checkout (or mirrors a local source) as a sync does, and only once that has succeeded deletes the repository's entities from Neo4j and Qdrant and indexes every file. Re-registering, the earlier way to rebuild, clones again and needs the original webhook_secret, which the API never returns. A clean sync keeps the registration, the secret included. In a cluster, enable the flag only once every node runs this version: an older node drops a pending clean sync when it rewrites the registry, and the job then runs as a plain sync.",
         "A sync that meets a held repository lock is no longer left queued for ever (#43). When the worker claimed a job while another node or process held the repository's lock, as another node does just after finishing its own job, it moved the repository back to queued and dropped the job. Nothing enqueued it again, and every later sync or push answered \"already queued\", until a restart. The job is now enqueued again once the lock is released. A node that starts while a queued repository's lock is held does the same, where it used to leave it queued.",
         "The README's upgrade notes for knot 1.22.0 and v0.16.0 advise a clean sync instead of re-registering."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.16.0",
-      "title": "A local source inside the workspace is no longer deleted",
-      "date": "2026-12-10",
-      "summary": "A working tree or bare repository registered from <workspace>/<id>, which is the repository's own directory there, was wiped with its .git history by the first job, before the copy's same-path guard…",
-      "highlights": [
-        "A local source inside the workspace is no longer deleted (#37). A working tree or bare repository registered from <workspace>/<id>, which is the repository's own directory there, was wiped with its .git history by the first job, before the copy's same-path guard ran. A source anywhere inside that directory was wiped the same way. Registration now answers 400 for a local source that is, or lies inside, <workspace>/<id>, or is the workspace itself. Jobs check this before taking the lock and again once they hold it, so a source moved into place while a job waited is caught too. A cleanup (the failure of a never-indexed repository, a delete) leaves such a directory in place. Directories are compared by identity (device and inode), so a symlinked or relative spelling of the workspace, a letter case that a case-insensitive file system ignores, or a bind mount does not hide the overlap.",
-        "An empty webhook_secret is no secret (#38). \"webhook_secret\": \"\" was stored as the secret, so anyone could trigger syncs with an empty X-Gitlab-Token, or with an HMAC keyed with \"\". Registration now answers 400 for a secret that is empty or only whitespace. A blank secret stored by an earlier version counts as none: has_webhook_secret is false and deliveries get 401.",
-        "A local source that holds the workspace is mirrored once (#39). With KNOT_WORKSPACE_DIR inside a registered local source, the mirror lay inside the source it copied. The copy walked into its own output until the path got too long, which left hundreds of copies of every file, the registry and the locks among them, and as many duplicate entities. The sync now skips the workspace and prunes a copy an earlier version left in the mirror.",
-        "Webhook deliveries of up to 25 MiB are accepted (#41). axum's default limit answered 413 to a push over 2 MiB, so a push of thousands of commits or files was never synced. GitHub sends payloads of up to 25 MB. The other routes keep the 2 MiB limit. Since a body is unauthenticated until its HMAC is checked, the larger limit comes with three bounds: Anyone who knows a repository id can still hold the turns by stalling, so the README advises a reverse proxy that buffers request bodies in front of a public webhook route."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }

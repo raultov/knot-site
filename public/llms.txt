@@ -169,11 +169,11 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 ## Latest releases
 
 - [v1.27.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): --batch-size 4611686018427387904 panicked creating the pipeline's channels… — Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951). (2026-12-15)
+- [v0.20.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.27.0 — , from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page. (2026-12-15)
 - [v1.26.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and… — When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity). (2026-12-14)
 - [v0.19.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Change check: sync a repository when its source changed — KNOT_SERVER_CHANGE_CHECK_INTERVAL_SECS, 0 (off) by default, makes a node check at that interval every indexed repository with no job queued, pending or running, and enqueue a Pull only for those… (2026-12-14)
 - [v1.25.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): knot files / list_files with an absolute glob under the current directory… — A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing… (2026-12-13)
 - [v0.18.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A clean sync keeps the calls other repositories make into the repository — A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it. (2026-12-13)
-- [v1.25.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A full run of a repository (--clean, or no state on disk) no longer deletes the… — The run deletes every entity of the repository and the consumers are not re-indexed, so a consumer's CALLS into a library vanished until the consumer itself ran with --clean. (2026-12-12)
 
 ## Documentation
 
