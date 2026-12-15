@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-14T20:19:04.440Z",
+  "generatedAt": "2026-12-15T19:48:12.359Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.27.0",
+      "title": "--batch-size 4611686018427387904 panicked creating the pipeline's channels…",
+      "date": "2026-12-15",
+      "summary": "Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951).",
+      "highlights": [
+        "--batch-size 4611686018427387904 panicked creating the pipeline's channels (batch_size * 4 wrapped to 0), and --ingest-concurrency 2305843009213693952 panicked creating its semaphore, both after an incremental run had deleted the modified files' entities (#139). Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951). A value above it is rejected at startup naming the option (must be at most N), and so is a Config a library caller builds. A batch also stops reserving room for its full size before it fills.",
+        "A bare call to an imported function (import { helper } from \"./a.js\") bound to a same-named function of an unrelated file, even one that does not export it, and left the imported function without callers (#140). Each module binding now keeps the module it is imported from. A call to a name imported from a relative module binds to the function that module declares, ES module or CommonJS require, with or without an extension, a TypeScript source imported as .js included. When the module declares none, it binds to one in the directory of the same name, which a barrel (./lib → lib/index.js) may re-export. A name imported from a package or a path alias still binds by name.",
+        "A run with no indexed file changed did not recompute HTTP_CALLS, so editing only a server's application.yml (its context path, its application name) left its client calls linked by the old configuration (#141). That run now relinks the calls when the repository's service names or context paths differ from those recorded on its :Repository node. With the same facts it leaves the links alone, so an unchanged run stays cheap.",
+        "<script src> and <link rel=\"stylesheet\" href> never produced their IMPORTS_SCRIPT / IMPORTS_STYLESHEET edges: the raw path was looked up as an FQN (#142). The path is now taken from the page's directory, and a root-relative one (/js/app.js) from that directory and each one above it up to the repository root. The import links to the first entity of that file, its <module> entity when it has one, and URLs link nothing. A page records the files it imports, so it is re-indexed when one of them changes or is added."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.26.0",
@@ -83,19 +97,6 @@
         "A batch's entities are counted once Qdrant and Neo4j hold them, not when the ingester receives the batch, so 1573/1573 is logged after the last write. The stage turns Ingesting as soon as every file is parsed, and the parse task no longer sets it after parsing, where it could overwrite ResolvingReferences.",
         "Relationships are counted before the first is written and created in chunks of 5,000 per UNWIND (RELATIONSHIP_CHUNK_SIZE), types in label order; UpsertExt::upsert_relationships_with_progress reports each chunk, and resolve_and_save_relationships_with_progress feeds the tracker. upsert_relationships and resolve_and_save_relationships keep their signatures.",
         "[Progress] lines put the stage and its percentage first, with a text bar ([Progress] [my-repo] entities █████████░ 97.6% — 1536/1573 (batch #24)), and are logged under the tracing target knot::pipeline::progress (PROGRESS_TARGET). A line marks the end of parsing, one follows each batch written and each relationship chunk, and a complete line closes the run with every counter. Ingesting batch of N entities…, Upserted N vectors into Qdrant, Upserted N entity nodes into Neo4j, Batch ingestion complete, Embedding N entities… and Embedding complete — N vectors produced move to DEBUG (RUST_LOG=info,knot=debug brings them back)."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.24.1",
-      "title": "A member of a nested class is enclosed by the innermost class, and its FQN…",
-      "date": "2026-12-12",
-      "summary": "execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling…",
-      "highlights": [
-        "A member of a nested class is enclosed by the innermost class, and its FQN carries every class around it, in Java, Kotlin and Python (#115). execute in Outer.Worker was qa.Outer.execute, enclosed by Outer, so its super.run() and this.m() walked Outer's hierarchy; it is now qa.Outer.Worker.execute, enclosed by Worker, calling WorkerBase.run, and Worker CONTAINS it. A nested Python class is qualified the same way (Outer.Worker, was Worker). Groovy keeps its own scopes and C# its ancestor walk.",
-        "run_java_e2e.sh Test 79, run_kotlin_e2e.sh Test 37 and run_python_e2e.sh Test 34 check FQNs, enclosing classes, CALLS and CONTAINS on a full index and after re-indexing the nested classes' file alone; each fails against 1.24.0 and passes now, as does the reproduction script of the issue. tests/lib/scratch_repo.sh gains scratch_edges.",
-        "Members of nested classes change FQN (Outer.method → Outer.Inner.method): re-index Java, Kotlin and Python repositories with --clean, and query those members by their new name."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
