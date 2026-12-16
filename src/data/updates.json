@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-15T20:15:17.920Z",
+  "generatedAt": "2026-12-16T19:48:12.325Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.28.0",
+      "title": "knot-mcp left a request sent before initialize unanswered when it failed, so…",
+      "date": "2026-12-16",
+      "summary": "It now answers with a JSON-RPC -32601 error and serves initialize and tools/list on the same connection.",
+      "highlights": [
+        "knot-mcp left a request sent before initialize unanswered when it failed, so the Antigravity CLI (agy 1.5.31), which sends server/discover first, waited forever for the server to connect (\"MCP: 3 server(s) still connecting\" with knot-mcp among them). It now answers with a JSON-RPC -32601 error and serves initialize and tools/list on the same connection. The cause was in rust-mcp-sdk 1.1.0; the minimum is now 1.1.1 (#143).",
+        "--rayon-threads 0 / KNOT_RAYON_THREADS=0 hung the run forever after an incremental run had deleted the modified files' entities: the parse stage runs that many files at a time (#145). A value given must now be at least 1 and at most what a Rayon pool runs (65535 on 64-bit targets); one outside is rejected at startup naming the option, and so is a Config a library caller builds. Unset, the default is unchanged (logical CPUs − 1, at least 2).",
+        "use crate::beta::{Config, Error} produced no REFERENCES edge when another module declared a Config or an Error, nor did a flat, nested or renamed use or a parameter typed crate::beta::Config (#146). A type named through a use or written as a path is now qualified to its FQN at parse time and references the type of that module, not its homonym nor the impl block sharing its FQN. A name reaching its type through a re-export falls back to the name lookup.",
+        "Renaming [package].name in Cargo.toml left every entity of the crate on its old FQNs after an incremental run (#147). Each Rust file records the crate it was indexed under, and is re-indexed when that crate's name changes, its manifest is deleted, or a manifest declaring a name is added nearer to it (a nested crate taking files over). A version or dependency bump re-indexes Cargo.toml alone."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.27.0",
@@ -97,20 +111,6 @@
         "A receiver typed by a member type written through its outer type (private Outer.Zeta zeta;, var z = new Outer.Zeta();) binds within the Outer the caller imports, never a same-named Outer.Zeta of another package (#126). The parser keeps the outer types of a declared receiver type (Outer.Zeta, java.util.Map.Entry → Map.Entry; the package is still dropped), and the resolver pins Outer through the caller's imports and package, then the member type under it (pinned_member_type). A method the pinned Outer.Zeta does not declare binds to nothing; a member of an external outer type is external. extends Outer.Zeta gets its EXTENDS edge to the imported qa.zed.Outer.Zeta (1.24.2 left it out).",
         "A Python class call is redirected to the __init__ found from the class's FQN, not its simple name, so Outer.Worker(1) calls Outer.Worker.__init__, never the __init__ of a Worker nested in another class (#127). The same holds from another module and after an incremental run.",
         "run_cross_repo_dep_e2e.sh Test 13 (a consumer's CALLS kept through --clean and a full index of the library, re-pointed after a move, dropped for a removed method), run_java_e2e.sh Test 80 (field, var, a method only the other package declares and extends Outer.Zeta; full and incremental) and run_python_e2e.sh Test 35 (from the declaring module and another one; full and incremental). Each fails against 1.24.2."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.24.2",
-      "title": "Each stage has its own percentage, from 0 to 100% (#124)",
-      "date": "2026-12-12",
-      "summary": "IndexingProgress gains stage_percent (files parsed while Parsing, entities written while Ingesting, relationships created while ResolvingReferences), relationships_created and total_relationships…",
-      "highlights": [
-        "Each stage has its own percentage, from 0 to 100% (#124). IndexingProgress gains stage_percent (files parsed while Parsing, entities written while Ingesting, relationships created while ResolvingReferences), relationships_created and total_relationships; percent_complete keeps its bands and never decreases. IndexingProgress and IndexingStage implement Default.",
-        "A batch's entities are counted once Qdrant and Neo4j hold them, not when the ingester receives the batch, so 1573/1573 is logged after the last write. The stage turns Ingesting as soon as every file is parsed, and the parse task no longer sets it after parsing, where it could overwrite ResolvingReferences.",
-        "Relationships are counted before the first is written and created in chunks of 5,000 per UNWIND (RELATIONSHIP_CHUNK_SIZE), types in label order; UpsertExt::upsert_relationships_with_progress reports each chunk, and resolve_and_save_relationships_with_progress feeds the tracker. upsert_relationships and resolve_and_save_relationships keep their signatures.",
-        "[Progress] lines put the stage and its percentage first, with a text bar ([Progress] [my-repo] entities █████████░ 97.6% — 1536/1573 (batch #24)), and are logged under the tracing target knot::pipeline::progress (PROGRESS_TARGET). A line marks the end of parsing, one follows each batch written and each relationship chunk, and a complete line closes the run with every counter. Ingesting batch of N entities…, Upserted N vectors into Qdrant, Upserted N entity nodes into Neo4j, Batch ingestion complete, Embedding N entities… and Embedding complete — N vectors produced move to DEBUG (RUST_LOG=info,knot=debug brings them back)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
