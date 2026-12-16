@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:48:12.325Z",
+  "generatedAt": "2026-12-16T21:21:34.782Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "Renaming [package].name in Cargo.toml left every entity of the crate on its old FQNs after an incremental run (#147). Each Rust file records the crate it was indexed under, and is re-indexed when that crate's name changes, its manifest is deleted, or a manifest declaring a name is added nearer to it (a nested crate taking files over). A version or dependency bump re-indexes Cargo.toml alone."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.21.0",
+      "title": "knot 1.28.0",
+      "date": "2026-12-16",
+      "summary": ", from 1.27.0: The edges of knot#146, knot#149 and knot#150 reach what is already indexed with a clean sync, or with the next sync that re-indexes the referencing file.",
+      "highlights": [
+        "knot 1.28.0, from 1.27.0: The edges of knot#146, knot#149 and knot#150 reach what is already indexed with a clean sync, or with the next sync that re-indexes the referencing file. A Rust file indexed by an earlier version records its crate the next time it is parsed: until then, or a clean sync, a crate rename is not followed for it.",
+        "Re-registering a local working tree as its own .git, or back, keeps the index (#60). The switch #59 suggests, to index one branch of a local repository, cost a rebuild of the whole index: hours for a large repository. Its Clone now replaces the checkout (a fresh clone of the .git, or a fresh mirror of the tree) without deleting the index, carries the saved index state over, and indexes the new checkout incrementally: only the files whose content differs are indexed again, and those it lacks are removed. The edges other repositories hold into it and last_full_rebuild_knot_version are kept. It needs the repository indexed, no clean sync pending and a saved state that loads for the configured model; otherwise, and for any other re-registration, the index is rebuilt from scratch as before. Until the switch's job succeeds, registering the same URL again, e.g. to retry it with another branch, or a sync that clones the .git keeps the index too; once it has succeeded, the same URL again rebuilds the index, as before. Deleting the repository and registering it again always rebuilds it. When the clone or mirror fails, the saved state is put back in the directory for that retry; a server killed during it loses the state, and the next job rebuilds the index. The registry records the pending switch in a new keep_index field: a node older than 0.21.0 that runs the job, or rewrites the registry meanwhile, rebuilds the index.",
+        "Lifecycle Test AH: a working tree on a feature branch with an uncommitted file, re-registered as its .git on master, indexes master only and keeps the entities of its unchanged file and its last_full_rebuild_knot_version; re-registered back as the tree, it indexes the branch and the file again, still keeping them; the same tree registered again rebuilds the index.",
+        "Lifecycle Test R: KNOT_SERVER_RAYON_THREADS of 0 and of 65536 stop the server at startup with code 2, naming the variable and its bound."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -125,19 +139,6 @@
         "last_full_rebuild_knot_version on GET /api/repos and GET /api/repos/{id} (#51). It holds the knot version that last rebuilt a repository's index from scratch, so an operator working through an upgrade note can see which repositories still need a clean sync. last_indexed cannot tell, since incremental syncs advance it too.",
         "/graph logs panel (#45)",
         "/mcp refuses foreign browser origins (#48). A request whose Origin header names another site gets 403, as MCP requires against DNS rebinding. A page on a rebinding domain could otherwise read the whole index through /mcp from inside the network. Loopback origins (localhost, 127.0.0.1, [::1], any port) are allowed. KNOT_SERVER_MCP_ALLOWED_ORIGINS (comma-separated, or *) allows others. Requests without Origin, which every non-browser MCP client sends, are served as before. The check covers POST, GET and DELETE /mcp, not the REST API, which serves the same index unauthenticated: a rebinding page can still read it there, so keep the server on a trusted network as before. Swagger UI's \"Try it out\" on /mcp sends the page's origin, so through an address other than localhost it needs that origin listed."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.16.1",
-      "title": "Clean sync: POST /api/repos/{id}/sync?clean=true",
-      "date": "2026-12-11",
-      "summary": "It rebuilds a repository's index from scratch on its existing checkout.",
-      "highlights": [
-        "Clean sync: POST /api/repos/{id}/sync?clean=true (#44). It rebuilds a repository's index from scratch on its existing checkout. The job fetches the checkout (or mirrors a local source) as a sync does, and only once that has succeeded deletes the repository's entities from Neo4j and Qdrant and indexes every file. Re-registering, the earlier way to rebuild, clones again and needs the original webhook_secret, which the API never returns. A clean sync keeps the registration, the secret included. In a cluster, enable the flag only once every node runs this version: an older node drops a pending clean sync when it rewrites the registry, and the job then runs as a plain sync.",
-        "A sync that meets a held repository lock is no longer left queued for ever (#43). When the worker claimed a job while another node or process held the repository's lock, as another node does just after finishing its own job, it moved the repository back to queued and dropped the job. Nothing enqueued it again, and every later sync or push answered \"already queued\", until a restart. The job is now enqueued again once the lock is released. A node that starts while a queued repository's lock is held does the same, where it used to leave it queued.",
-        "The README's upgrade notes for knot 1.22.0 and v0.16.0 advise a clean sync instead of re-registering."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
