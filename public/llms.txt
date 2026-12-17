@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.29.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A call through the null-conditional operator (_repo?.Find… — It is now read the same way: the receiver is the condition, replaced by the field's declared type, so the call binds to the implementation method. (2026-12-17)
 - [v1.28.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): knot-mcp left a request sent before initialize unanswered when it failed, so… — It now answers with a JSON-RPC -32601 error and serves initialize and tools/list on the same connection. (2026-12-16)
 - [v0.21.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.28.0 — , from 1.27.0: The edges of knot#146, knot#149 and knot#150 reach what is already indexed with a clean sync, or with the next sync that re-indexes the referencing file. (2026-12-16)
 - [v1.27.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): --batch-size 4611686018427387904 panicked creating the pipeline's channels… — Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951). (2026-12-15)
 - [v0.20.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.27.0 — , from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page. (2026-12-15)
 - [v1.26.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and… — When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity). (2026-12-14)
-- [v0.19.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Change check: sync a repository when its source changed — KNOT_SERVER_CHANGE_CHECK_INTERVAL_SECS, 0 (off) by default, makes a node check at that interval every indexed repository with no job queued, pending or running, and enqueue a Pull only for those… (2026-12-14)
 
 ## Documentation
 
