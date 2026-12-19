@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:40:33.878Z",
+  "generatedAt": "2026-12-19T21:58:02.810Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "VCC $Event and $Restrict reached nothing in the index (#165). $Event is now appended to its module's signature and $Restrict to the signature of the function, object or method before it; a $Restrict no longer closes the $Object its methods belong to."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.23.0",
+      "title": "knot 1.30.0",
+      "date": "2026-12-19",
+      "summary": ", from 1.29.0 (#70): The new entities and edges reach what is already indexed with a clean sync (POST /api/repos/:id/sync?clean=true, refused with 403 unless KNOT_SERVER_ALLOW_CLEAN_SYNC=true), or…",
+      "highlights": [
+        "knot 1.30.0, from 1.29.0 (#70): The new entities and edges reach what is already indexed with a clean sync (POST /api/repos/:id/sync?clean=true, refused with 403 unless KNOT_SERVER_ALLOW_CLEAN_SYNC=true), or with the next sync that re-indexes the file; until then callers of an annotation stay empty for unchanged files. In a cluster, upgrade every worker before requesting clean syncs. last_full_rebuild_knot_version records the knot version of the last full rebuild, not whether each file has been re-parsed since.",
+        "A registration over an emptied repos.json dropped every registration, and another repository's running job then deleted its index (#67). A registry file that read empty or did not parse was taken for an empty registry and saved with the new entry only; the running job of another repository then found it gone and removed its graph nodes, vectors and workspace directory. Every change to the registry now fails with an error naming the file instead (a registration answers 500), and the file is left as it is until it is restored, or deleted. A job that fails meanwhile does not wipe a never-indexed repository, since the registry cannot tell.",
+        "Per-repo search and callers answered for a repository no longer registered (#68). GET /api/repos/:id/search and /callers returned the entities a job left behind after a DELETE; like explore, they now answer 404 for an id that is not registered.",
+        "A restart wiped a local repository whose sync was queued or running (#69). A local source's mirror has no .git, so the sync was recovered as a Clone, whose wipe dropped the CALLS edges other repositories held into it. It is now resumed as an incremental sync when the mirror exists."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -122,20 +136,6 @@
         "The scheduler ran late, or never (#57).",
         "Java new Outer.Zeta().ping() bound to nothing beside a homonym Outer.Zeta in another package (#55), through knot 1.26.0 (knot#138): a call on a new expression now takes the created type as its receiver, as Outer.Zeta z = new Outer.Zeta(); z.ping(); does. A type written with its package (new qa.alpha.Outer.Zeta().ping()) still leaves the call without a receiver.",
         "A registration URL starting with - reached git as an option. --upload-pack=<command> written as an scp-like URL (a colon before any slash) passed validation, and the job's git ls-remote ran the command. Such a URL is now rejected with 400, and every git call takes the URL after --."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.18.0",
-      "title": "A clean sync keeps the calls other repositories make into the repository",
-      "date": "2026-12-13",
-      "summary": "A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it.",
-      "highlights": [
-        "A clean sync keeps the calls other repositories make into the repository (#54). A clean sync of a library deleted its entities, and with them every consumer's CALLS, REFERENCES and other edges into it. Callers of the library lost those rows until each consumer was rebuilt, and nothing said they were missing.",
-        "DELETE /api/repos/{id} during a running job leaves nothing behind (#52). The DELETE cleaned the stores and the directory while the job kept writing. The job then failed to record its result, and since the repository had been indexed before, kept everything it wrote: entities, the :Repository node, points and the local directory stayed behind.",
-        "GET /api/health reports an unreachable Neo4j or Qdrant (#53). It answered 200 with \"status\": \"ok\" whatever the state of the stores, though the README said it checked them.",
-        "knot 1.25.0 (#54), from 1.24.2. Read the README's upgrade note before upgrading. Clean-sync each consumer of a library once, to recover the calls an earlier clean sync of the library dropped, and Java and Python repositories for knot#126 and knot#127; the next sync re-indexing a calling file also fixes its calls. The lifecycle suite's Test AC checks a consumer's calls through two clean syncs of its library. Test AB checks the knot#126 and knot#127 cases; on 0.17.0 all four of those checks fail."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
