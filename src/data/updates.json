@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-17T20:40:58.403Z",
+  "generatedAt": "2026-12-19T10:40:33.878Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.30.0",
+      "title": "knot callers \"@Transactional\" and knot callers \"CacheEvict\", the decorator and…",
+      "date": "2026-12-19",
+      "summary": "A query starting with @ now resolves the name after it.",
+      "highlights": [
+        "knot callers \"@Transactional\" and knot callers \"CacheEvict\", the decorator and annotation examples of docs/agent-skills/callers.md, found nothing (#161). A query starting with @ now resolves the name after it. A Java annotation type (public @interface CacheEvict) is indexed as an interface, and the method an annotation or a TypeScript/JavaScript decorator is written on references it (a member decorator sits beside the method in the class body, so only the class did).",
+        "A class implementing two same-named interfaces of different namespaces (: Qa.A.IStore, Qa.B.IStore) got IMPLEMENTS and OVERRIDES edges for the first only (#162). A base written with its namespace keeps it, so each resolves to its own interface; generic arguments and global:: are still dropped, and the IPascalCase heuristic reads the last segment.",
+        "Files with the .markdown extension were never discovered, although the Markdown parser handles them (#163).",
+        "VCC $Event and $Restrict reached nothing in the index (#165). $Event is now appended to its module's signature and $Restrict to the signature of the function, object or method before it; a $Restrict no longer closes the $Object its methods belong to."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.29.0",
@@ -110,20 +124,6 @@
         "A registration URL starting with - reached git as an option. --upload-pack=<command> written as an scp-like URL (a colon before any slash) passed validation, and the job's git ls-remote ran the command. Such a URL is now rejected with 400, and every git call takes the URL after --."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.25.1",
-      "title": "knot files / list_files with an absolute glob under the current directory…",
-      "date": "2026-12-13",
-      "summary": "A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing…",
-      "highlights": [
-        "knot files / list_files with an absolute glob under the current directory ($PWD/src/*.py) matched no file unless KNOT_REPO_PATH was set, and knot explore missed the absolute path of a file deleted since it was indexed (#128). A path that does not exist on disk is now canonicalized up to its longest existing ancestor, the rest kept as written, and resolved against KNOT_REPO_PATH or the current directory like an existing path, through a symlinked directory too.",
-        "The initialize response advertised websiteUrl https://github.com/anomalyco/knot; it is now the package repository, https://github.com/raultov/knot (#129).",
-        "max_results, max_targets and max_depth given as an integral float (1000.0) or an integer beyond i64 were taken for absent: the default applied, with no notice (#130). They are now read as integers (mcp_tools::integer_arg / count_arg) and clamped with the usual notice. A value that is not an integer (2.5, \"5\") still takes the default.",
-        "search_hybrid_context, find_callers, explore_file, list_files and list_endpoints declared repo_name as a string only, so a client validating arguments against the schema rejected the array form the server accepts (#131). KnotMcpHandler::tools() now declares it as a name, an array of names or null (anyOf), the length bounds applying to every name, and the descriptions mention the array form. knot-server serves the same list."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
