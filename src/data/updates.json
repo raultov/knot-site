@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-19T21:58:02.810Z",
+  "generatedAt": "2026-12-19T22:28:16.512Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.31.0",
+      "title": "knot panicked with exit status 101 (\"failed printing to stdout: Broken pipe\")…",
+      "date": "2026-12-19",
+      "summary": "Output is now written through utils::print_stdout, which ends the process quietly with status 0 on a closed pipe.",
+      "highlights": [
+        "knot panicked with exit status 101 (\"failed printing to stdout: Broken pipe\") when the reader of its output quit early, as in knot repos | head or knot deps R -o json | grep -q x (#168). Output is now written through utils::print_stdout, which ends the process quietly with status 0 on a closed pipe.",
+        "A lowercase decorator (@logged, @cached(60)) was not referenced by the method or class it decorates, so knot callers \"@logged\" listed nothing; only capitalised ones were (#169). The function a decorator names or calls is now referenced whatever its case; identifiers in its arguments still only when capitalised. JavaScript too.",
+        "A .properties value ending in an escaped backslash (win.path=C:\\\\dir\\\\) swallowed the next key as a continuation (#170). As java.util.Properties reads it, a line now continues only when it ends in an odd number of backslashes, and a comment line ending in one no longer swallows the next key either.",
+        "A ( inside a quoted VCC default value (STRING open = \"(\") left the parameter list open, so every following directive was joined into it and lost (#171). Parentheses inside double-quoted strings are no longer counted."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.30.0",
@@ -110,20 +124,6 @@
         "Lifecycle Test AF: a signed push to refs/tags/main on a repository cloned on the branch main, and to refs/heads/v1 on one cloned on the tag v1, answer 200 and enqueue nothing; a push to each tracked ref syncs it."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.26.0",
-      "title": "Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and…",
-      "date": "2026-12-14",
-      "summary": "When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity).",
-      "highlights": [
-        "Entity UUIDs were derived from {repo_name}:{file_path}:{fqn}:{start_line}, and repository names and file paths may contain :: repository a with file x:f.c and repository a:x with file f.c gave their entities the same UUIDs and Qdrant point ids, so indexing one took over the other's entities and its --clean deleted them (#133). When the name or the path holds a :, the parts are now length-prefixed and hashed under a namespace of their own (models::EntityIdentity). Every other entity keeps the UUID it always had.",
-        "--ingest-concurrency 0 (or KNOT_INGEST_CONCURRENCY=0) waited forever for an ingestion permit, and --batch-size 0 (or KNOT_BATCH_SIZE=0) panicked creating the pipeline's channels, both after an incremental run had deleted the modified files' entities (#134). Both values are now rejected at startup with a message naming the option (must be at least 1). A library caller building its own Config gets the same refusal before the run deletes anything.",
-        "An incremental run re-parsing only a nested module's pom.xml made that module the repository's identity, so the consumers of the root artifact lost their DEPENDS_ON edge (#135). The run now ranks the manifests it re-parsed together with the ProjectIdentity entities the graph holds for the others, and picks what a full run picks.",
-        "A run with no file changed returned before cross-repository linking, so re-indexing either side did not recreate a missing DEPENDS_ON edge, despite the \"The graph is stale: re-index either side\" hint (#136). That run now links the dependencies both ways from the identity and declarations stored in the graph."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
