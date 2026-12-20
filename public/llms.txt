@@ -168,12 +168,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.32.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A call through a parameter or local typed by an interface… — Parameters and locals now give a receiver its declared type, as fields already did; a var local takes the type its new T(...) creates, and either shadows a same-named field. (2026-12-20)
 - [v1.31.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): The Markdown answer of knot endpoints / list_endpoints names the repository… — The spring-petclinic catalogue drops from 912 to 725 tokens. (2026-12-20)
 - [v1.31.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): knot panicked with exit status 101 ("failed printing to stdout: Broken pipe")… — Output is now written through utils::print_stdout, which ends the process quietly with status 0 on a closed pipe. (2026-12-19)
 - [v1.30.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): knot callers "@Transactional" and knot callers "CacheEvict", the decorator and… — A query starting with @ now resolves the name after it. (2026-12-19)
 - [v0.23.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.30.0 — , from 1.29.0 (#70): The new entities and edges reach what is already indexed with a clean sync (POST /api/repos/:id/sync?clean=true, refused with 403 unless KNOT_SERVER_ALLOW_CLEAN_SYNC=true), or… (2026-12-19)
 - [v1.29.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A call through the null-conditional operator (_repo?.Find… — It is now read the same way: the receiver is the condition, replaced by the field's declared type, so the call binds to the implementation method. (2026-12-17)
-- [v0.22.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.29.0 — , from 1.28.0: The entities and edges of knot#155 to knot#158 reach what is already indexed with a clean sync, or with the next sync that re-indexes the file; until then a C# explicit implementation… (2026-12-17)
 
 ## Documentation
 

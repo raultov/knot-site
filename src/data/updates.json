@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-20T08:29:27.518Z",
+  "generatedAt": "2026-12-20T09:51:42.024Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.32.0",
+      "title": "A call through a parameter or local typed by an interface…",
+      "date": "2026-12-20",
+      "summary": "Parameters and locals now give a receiver its declared type, as fields already did; a var local takes the type its new T(...) creates, and either shadows a same-named field.",
+      "highlights": [
+        "A call through a parameter or local typed by an interface (void UseArchive(IArchive a) { a.Save(2); }) was bound by name, so with two interfaces declaring Save it could land on the other one: knot callers IStore.Save listed UseArchive and IArchive.Save listed nothing (#172). Parameters and locals now give a receiver its declared type, as fields already did; a var local takes the type its new T(...) creates, and either shadows a same-named field.",
+        "knot deps / list_repo_dependencies listed direct and transitive dependencies in one flat list (#173). A transitive dependency is now nested under the repository it comes through, each repository listed once under its shortest path, and every JSON row carries depth and via (null when direct) beside repo_name.",
+        "The LANGUAGE of knot repos / list_repositories was the most common language of all entities, so puppeteer was markdown, spring-petclinic css and a Rust crate vendoring C++ cpp (#174). It is now the most common language of source code, within the family of the build system when present (cargo → Rust, maven/gradle → Java, Kotlin, Groovy, npm → TypeScript, JavaScript, nuget → C#); documentation, markup and stylesheets count only in a repository without code. A tie goes to the first name alphabetically instead of a random one.",
+        "The Markdown answer of knot files / list_files names a single repository once above a | File | Entities | table instead of on every row (#175); a scope of several repositories keeps the column. -o json is unchanged."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.31.1",
@@ -81,20 +95,6 @@
         "knot 1.29.0, from 1.28.0: The entities and edges of knot#155 to knot#158 reach what is already indexed with a clean sync, or with the next sync that re-indexes the file; until then a C# explicit implementation keeps its extra OVERRIDES edges."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.28.0",
-      "title": "knot-mcp left a request sent before initialize unanswered when it failed, so…",
-      "date": "2026-12-16",
-      "summary": "It now answers with a JSON-RPC -32601 error and serves initialize and tools/list on the same connection.",
-      "highlights": [
-        "knot-mcp left a request sent before initialize unanswered when it failed, so the Antigravity CLI (agy 1.5.31), which sends server/discover first, waited forever for the server to connect (\"MCP: 3 server(s) still connecting\" with knot-mcp among them). It now answers with a JSON-RPC -32601 error and serves initialize and tools/list on the same connection. The cause was in rust-mcp-sdk 1.1.0; the minimum is now 1.1.1 (#143).",
-        "--rayon-threads 0 / KNOT_RAYON_THREADS=0 hung the run forever after an incremental run had deleted the modified files' entities: the parse stage runs that many files at a time (#145). A value given must now be at least 1 and at most what a Rayon pool runs (65535 on 64-bit targets); one outside is rejected at startup naming the option, and so is a Config a library caller builds. Unset, the default is unchanged (logical CPUs − 1, at least 2).",
-        "use crate::beta::{Config, Error} produced no REFERENCES edge when another module declared a Config or an Error, nor did a flat, nested or renamed use or a parameter typed crate::beta::Config (#146). A type named through a use or written as a path is now qualified to its FQN at parse time and references the type of that module, not its homonym nor the impl block sharing its FQN. A name reaching its type through a re-export falls back to the name lookup.",
-        "Renaming [package].name in Cargo.toml left every entity of the crate on its old FQNs after an incremental run (#147). Each Rust file records the crate it was indexed under, and is re-indexed when that crate's name changes, its manifest is deleted, or a manifest declaring a name is added nearer to it (a nested crate taking files over). A version or dependency bump re-indexes Cargo.toml alone."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
