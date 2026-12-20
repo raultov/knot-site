@@ -39,11 +39,12 @@ export interface InstallSection {
 
 export type Product = 'knot' | 'server'
 
-/** One measured exploration task of the token efficiency benchmark. */
+/** One measured task of the token efficiency benchmark. */
 export interface TokenEfficiencyRow {
   repo: string
-  language: string
-  task: 'discovery' | 'callers' | 'explore'
+  /** Absent for the rows that span every indexed repository. */
+  language?: string
+  task: 'discovery' | 'callers' | 'explore' | 'endpoints' | 'deps' | 'repos'
   question: string
   /** Tokens an agent spends answering it through knot / knot-server. */
   knotTokens: number

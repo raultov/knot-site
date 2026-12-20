@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import {
   tokenEfficiencyCorpus,
+  tokenEfficiencyDepsRepos,
   tokenEfficiencyMethodology,
   tokenEfficiencyMethodologyUrl,
   tokenEfficiencyNotes,
@@ -14,6 +15,9 @@ const TASK_LABELS: Record<TokenEfficiencyRow['task'], string> = {
   discovery: 'discovery',
   callers: 'callers',
   explore: 'explore',
+  endpoints: 'endpoints',
+  deps: 'deps',
+  repos: 'repos',
 }
 
 const num = (value: number) => value.toLocaleString('en-US')
@@ -25,7 +29,8 @@ function Row({ row }: { row: TokenEfficiencyRow }) {
         <span className="token__task-inner">
           <span className={`token__badge token__badge--${row.task}`}>{TASK_LABELS[row.task]}</span>
           <span className="token__repo">
-            {row.repo} <span className="token__lang">· {row.language}</span>
+            {row.repo}
+            {row.language && <span className="token__lang"> · {row.language}</span>}
           </span>
           <span className="token__question">{row.question}</span>
         </span>
@@ -56,8 +61,9 @@ function TokenEfficiency() {
         </h2>
         <p className="section-subtitle">
           An agent exploring an unfamiliar codebase pays for every byte it reads. Without an index
-          it greps and then reads whole files; with Knot it gets a targeted answer. Measured on
-          three real indexed repositories across {tasks} realistic exploration tasks.
+          it greps and then reads whole files; with Knot it gets a targeted answer. Measured on real
+          indexed repositories across {tasks} realistic tasks, from code discovery to endpoint and
+          dependency lookups.
         </p>
 
         <div className="token__stats">
@@ -102,7 +108,7 @@ function TokenEfficiency() {
             </thead>
             <tbody>
               {tokenEfficiencyRows.map((row) => (
-                <Row key={`${row.repo}-${row.task}`} row={row} />
+                <Row key={`${row.repo}-${row.task}-${row.question}`} row={row} />
               ))}
             </tbody>
             <tfoot>
@@ -160,7 +166,8 @@ function TokenEfficiency() {
                   <strong>{c.repo}</strong> {num(c.files)} files / {num(c.entities)} entities
                 </span>
               ))}
-              .
+              . The <code>deps</code> rows read the build manifests of{' '}
+              {tokenEfficiencyDepsRepos.join(', ')}.
             </p>
             <a
               href={tokenEfficiencyMethodologyUrl}

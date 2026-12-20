@@ -183,6 +183,12 @@
   background: rgba(210, 153, 34, 0.08);
 }
 
+.token__badge--endpoints {
+  color: var(--green);
+  border-color: rgba(63, 185, 80, 0.4);
+  background: rgba(63, 185, 80, 0.08);
+}
+
 .token__repo {
   font-family: var(--font-mono);
   font-size: 0.8rem;

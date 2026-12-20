@@ -254,7 +254,7 @@ function buildTokenEfficiencyText(data) {
   ]
   for (const r of tokenEfficiencyRows) {
     lines.push(
-      `| ${r.task} | ${r.repo} | ${r.language} | ${r.knotTokens} | ${r.readTokens} | ${r.reduction}% |`,
+      `| ${r.task} | ${r.repo} | ${r.language ?? '—'} | ${r.knotTokens} | ${r.readTokens} | ${r.reduction.toFixed(1)}% |`,
     )
   }
   const t = tokenEfficiencyTotal

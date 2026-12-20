@@ -41,6 +41,6 @@ export const features: readonly Feature[] = [
     id: 'measured-token-efficiency',
     title: 'Measured Token Efficiency',
     description:
-      '91% fewer tokens than grepping and reading the code — 11.1× cheaper across nine real exploration tasks on three indexed repositories. Measured with tiktoken on the exact tool output an LLM receives, not claimed.',
+      '91.3% fewer tokens than grepping and reading the code — 11.5× cheaper across fourteen real tasks on real indexed repositories. Measured with tiktoken on the exact tool output an LLM receives, not claimed.',
   },
 ]
