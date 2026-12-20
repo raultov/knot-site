@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-12-19T22:28:16.512Z",
+  "generatedAt": "2026-12-20T08:29:27.518Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.31.1",
+      "title": "The Markdown answer of knot endpoints / list_endpoints names the repository…",
+      "date": "2026-12-20",
+      "summary": "The spring-petclinic catalogue drops from 912 to 725 tokens.",
+      "highlights": [
+        "The Markdown answer of knot endpoints / list_endpoints names the repository once, above the table, when every endpoint belongs to one repository, instead of in a column on every row, and prints a handler without its package (OwnerController.showOwner), which the Location column already shows and knot callers resolves as an FQN suffix. The spring-petclinic catalogue drops from 912 to 725 tokens. With several repositories the Repository column stays; -o json is unchanged.",
+        "The token-efficiency table covers endpoints, deps and repos too: 14 tasks instead of 9, on spring-ai, puppeteer, knot, spring-petclinic (endpoints) and the knot and browser-control-mcp dependency graphs. 22 320 knot tokens against 257 326 read-the-code tokens, 91.3% less (≈ 11.5×). deps and an endpoint lookup save 94–99%, the endpoint catalogue of spring-petclinic 43% and repos 64%. files is left out of the table: it saves no tokens (its answer cost 14–23% more than rg --files | xargs wc -l), and the README says so.",
+        "scripts/token_savings_benchmark.py gains the files, endpoints, deps and repos task types (no files task is configured). Its greps run from the repository root, so they print relative paths: absolute ones had added 6 082 tokens to the read-the-code side of the nine original tasks. A knot command that fails or answers nothing now stops the run, where it was counted as a near-zero answer."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.31.0",
@@ -96,20 +109,6 @@
         "Lifecycle Test R: KNOT_SERVER_RAYON_THREADS of 0 and of 65536 stop the server at startup with code 2, naming the variable and its bound."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.27.0",
-      "title": "--batch-size 4611686018427387904 panicked creating the pipeline's channels…",
-      "date": "2026-12-15",
-      "summary": "Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951).",
-      "highlights": [
-        "--batch-size 4611686018427387904 panicked creating the pipeline's channels (batch_size * 4 wrapped to 0), and --ingest-concurrency 2305843009213693952 panicked creating its semaphore, both after an incremental run had deleted the modified files' entities (#139). Both options, as flags or KNOT_ variables, now also have a maximum: what a tokio channel of four batches holds (576460752303423487) and what a tokio semaphore grants (2305843009213693951). A value above it is rejected at startup naming the option (must be at most N), and so is a Config a library caller builds. A batch also stops reserving room for its full size before it fills.",
-        "A bare call to an imported function (import { helper } from \"./a.js\") bound to a same-named function of an unrelated file, even one that does not export it, and left the imported function without callers (#140). Each module binding now keeps the module it is imported from. A call to a name imported from a relative module binds to the function that module declares, ES module or CommonJS require, with or without an extension, a TypeScript source imported as .js included. When the module declares none, it binds to one in the directory of the same name, which a barrel (./lib → lib/index.js) may re-export. A name imported from a package or a path alias still binds by name.",
-        "A run with no indexed file changed did not recompute HTTP_CALLS, so editing only a server's application.yml (its context path, its application name) left its client calls linked by the old configuration (#141). That run now relinks the calls when the repository's service names or context paths differ from those recorded on its :Repository node. With the same facts it leaves the links alone, so an unchanged run stays cheap.",
-        "<script src> and <link rel=\"stylesheet\" href> never produced their IMPORTS_SCRIPT / IMPORTS_STYLESHEET edges: the raw path was looked up as an FQN (#142). The path is now taken from the page's directory, and a root-relative one (/js/app.js) from that directory and each one above it up to the repository root. The import links to the first entity of that file, its <module> entity when it has one, and URLs link nothing. A page records the files it imports, so it is re-indexed when one of them changes or is added."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
