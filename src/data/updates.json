@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-20T13:17:25.540Z",
+  "generatedAt": "2026-12-22T19:46:38.829Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.33.0",
+      "title": "A tree without a .git directory (a release tarball, a git archive export, a…",
+      "date": "2026-12-22",
+      "summary": "Its .gitignore files now apply as they do in a git work tree; those of the directories above it do not.",
+      "highlights": [
+        "A tree without a .git directory (a release tarball, a git archive export, a Docker context) was indexed gitignored files included, secrets and build output among them (#188). Its .gitignore files now apply as they do in a git work tree; those of the directories above it do not. Files already indexed that way leave Neo4j and Qdrant on the next run.",
+        "Moving a class out of a file that stays into another one lost its callers on an incremental run, since an edge was re-pointed within its file or, only when that file was deleted, to another one (#176). It now follows the declaration to the file it moved to, whether both files are saved in the same run or one a run after the other. A same-named JavaScript or TypeScript function that another module already declared is not taken for it.",
+        "A file deleted in one run and restored in a later one never got its unchanged callers back until a --clean run (#182). An edge whose target is declared nowhere is now kept aside in the graph (a LOST_EDGE to a :MissingEntity node, which no query lists) and restored by the run that declares the target again, for callers of other repositories too.",
+        "One unreadable directory (a container's data volume) left every directory listed after it unwatched (#189). It is now skipped with a warning naming it, and every other one stays watched, those added later included."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.32.0",
@@ -84,20 +98,6 @@
         "A restart wiped a local repository whose sync was queued or running (#69). A local source's mirror has no .git, so the sync was recovered as a Clone, whose wipe dropped the CALLS edges other repositories held into it. It is now resumed as an incremental sync when the mirror exists."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.29.0",
-      "title": "A call through the null-conditional operator (_repo?.Find…",
-      "date": "2026-12-17",
-      "summary": "It is now read the same way: the receiver is the condition, replaced by the field's declared type, so the call binds to the implementation method.",
-      "highlights": [
-        "A call through the null-conditional operator (_repo?.Find(), this._maybe?.Lookup(3), the statement _maybe?.Touch();) got no CALLS edge, while _repo.Find() on the same field did (#155). It is now read the same way: the receiver is the condition, replaced by the field's declared type, so the call binds to the implementation method.",
-        "A call with explicit template arguments (make<int>(), qa::clamp_to<int>(5, 0, 3), r.get<int>(7)) got no CALLS edge (#156). The template arguments are dropped from the callee, whether bare, qualified or reached through a member. A template scope keeps its name (std::vector<int>::size() → receiver std::vector).",
-        "Destructors were not indexed, whether declared in their class (~Pump();) or defined out of it (Pump::~Pump() {}) (#157). They are now cpp_method entities named ~Pump, FQN Pump::~Pump. A definition qualified by four scopes or more (void a::b::C::D::run() {}) is indexed too: queries/cpp.scm now takes a qualified name at any depth.",
-        "An explicit interface implementation (void IStore.Save(int x)) got an OVERRIDES edge to every implemented interface declaring the same method, so find_callers also listed the calls dispatched through the other interface (#158). Its signature now carries the interface it names (IStore.Save(int x)), and it overrides that interface only, generic (IRepo<User>.Put) or not. A public method of the same name beside it overrides only the other interfaces."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
