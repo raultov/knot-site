@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:46:38.829Z",
+  "generatedAt": "2026-12-22T21:12:12.488Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "One unreadable directory (a container's data volume) left every directory listed after it unwatched (#189). It is now skipped with a warning naming it, and every other one stays watched, those added later included."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.25.0",
+      "title": "knot 1.33.0",
+      "date": "2026-12-22",
+      "summary": ", from 1.32.0 (release notes): knot#177, #179–#181 apply to an existing index at once, #185 and #186 from the next sync of the repository.",
+      "highlights": [
+        "knot 1.33.0, from 1.32.0 (release notes): knot#177, #179–#181 apply to an existing index at once, #185 and #186 from the next sync of the repository. The entities and edges of #178, #183, #184, #187 and #190 appear on a clean sync, or on the next sync that re-parses the file; edges lost by an earlier version come back with a clean sync only. In a cluster, upgrade every node first.",
+        "A failed git clone, git fetch or git reset reports git's own message in last_error, not only its exit code.",
+        "A remote that accepts the connection and never answers held the worker for ever (#73), and every repository queued behind it. The check before a fresh clone now gives up after 30 s, like the change check, and a clone or fetch once it makes no progress for 10 minutes; the job ends in error.",
+        "SIGTERM did not stop the server while git waited on a silent remote (#77). A git still running at shutdown is now terminated, with the helpers it started."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -121,20 +135,6 @@
         "Re-registering a local working tree as its own .git, or back, keeps the index (#60). The switch #59 suggests, to index one branch of a local repository, cost a rebuild of the whole index: hours for a large repository. Its Clone now replaces the checkout (a fresh clone of the .git, or a fresh mirror of the tree) without deleting the index, carries the saved index state over, and indexes the new checkout incrementally: only the files whose content differs are indexed again, and those it lacks are removed. The edges other repositories hold into it and last_full_rebuild_knot_version are kept. It needs the repository indexed, no clean sync pending and a saved state that loads for the configured model; otherwise, and for any other re-registration, the index is rebuilt from scratch as before. Until the switch's job succeeds, registering the same URL again, e.g. to retry it with another branch, or a sync that clones the .git keeps the index too; once it has succeeded, the same URL again rebuilds the index, as before. Deleting the repository and registering it again always rebuilds it. When the clone or mirror fails, the saved state is put back in the directory for that retry; a server killed during it loses the state, and the next job rebuilds the index. The registry records the pending switch in a new keep_index field: a node older than 0.21.0 that runs the job, or rewrites the registry meanwhile, rebuilds the index.",
         "Lifecycle Test AH: a working tree on a feature branch with an uncommitted file, re-registered as its .git on master, indexes master only and keeps the entities of its unchanged file and its last_full_rebuild_knot_version; re-registered back as the tree, it indexes the branch and the file again, still keeping them; the same tree registered again rebuilds the index.",
         "Lifecycle Test R: KNOT_SERVER_RAYON_THREADS of 0 and of 65536 stop the server at startup with code 2, naming the variable and its bound."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.20.0",
-      "title": "knot 1.27.0",
-      "date": "2026-12-15",
-      "summary": ", from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page.",
-      "highlights": [
-        "knot 1.27.0, from 1.26.0: The edges of knot#140 and knot#142 reach what is already indexed with a clean sync, or with the next sync that re-indexes the calling file or the page.",
-        "A repository's .git registered by path gets the name of the directory holding it (#59): /home/dev/monorepo/.git gets the id monorepo, where it got an empty id and 400. It is cloned like a bare repository, so registering it with a branch indexes that branch's commits only, without the working tree's checked-out branch or uncommitted edits, and the change check syncs it when the branch moves. It shares the working tree's id, so the two registrations replace each other. A working tree registered by its own path is still mirrored as it is on disk, whatever branch it has checked out: there branch only filters webhook pushes. The README says so and drops the branch from its local-source example.",
-        "A webhook push to a tag named like the tracked branch synced the repository (#58), and so did a push to a branch named like a tracked tag: both answered 202 and ran a sync that changed nothing. The webhook now reads what the checkout tracks, as a sync does: refs/heads/<branch> for a branch clone, refs/tags/<branch> for a tag clone. A push to the other ref answers 200 with an \"ignored\" message. Bitbucket changes are matched on their new.type too. Before the first clone, and for a local source's mirror, either ref still syncs.",
-        "Lifecycle Test AF: a signed push to refs/tags/main on a repository cloned on the branch main, and to refs/heads/v1 on one cloned on the tag v1, answer 200 and enqueue nothing; a push to each tracked ref syncs it."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
