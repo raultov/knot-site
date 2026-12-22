@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-22T21:12:12.488Z",
+  "generatedAt": "2026-12-22T23:41:37.614Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.33.1",
+      "title": "A caller indexed before its callee, or a class before its superclass, was never…",
+      "date": "2026-12-22",
+      "summary": "References were resolved for the files of a run only.",
+      "highlights": [
+        "A caller indexed before its callee, or a class before its superclass, was never linked by incremental runs, only by --clean (#192). References were resolved for the files of a run only. A run now compares what its files declared before and after it, parses again (without embedding) the unchanged files mentioning a name that was added, removed or declared otherwise, and creates or deletes the edges that differ. A run that only edits function bodies reads no other file.",
+        "Editing a signature dropped the edges of every unchanged caller until a --clean run (#193). They are now bound again in the same way, so an overload added or removed also moves the calls it suits better. An edge of another repository, whose files the run does not read, stays on the entity when its parameter types are the same or when it had no overload before nor after the edit.",
+        "What an unchanged file inherits follows the other files too: a superclass replaced or deleted, a Python __init__ added or removed, a homonym declared elsewhere, the default export of a JavaScript or TypeScript module. A run cut short is recorded in the state file (unfinished_run), and the next one binds the references it left behind.",
+        "A Tree-sitter query is compiled once instead of once per file, and a call through a receiver looks its method up by name instead of scanning every FQN of the repository. The edges are the same; --clean runs are faster too."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.33.0",
@@ -82,20 +96,6 @@
         "A lowercase decorator (@logged, @cached(60)) was not referenced by the method or class it decorates, so knot callers \"@logged\" listed nothing; only capitalised ones were (#169). The function a decorator names or calls is now referenced whatever its case; identifiers in its arguments still only when capitalised. JavaScript too.",
         "A .properties value ending in an escaped backslash (win.path=C:\\\\dir\\\\) swallowed the next key as a continuation (#170). As java.util.Properties reads it, a line now continues only when it ends in an odd number of backslashes, and a comment line ending in one no longer swallows the next key either.",
         "A ( inside a quoted VCC default value (STRING open = \"(\") left the parameter list open, so every following directive was joined into it and lost (#171). Parentheses inside double-quoted strings are no longer counted."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.30.0",
-      "title": "knot callers \"@Transactional\" and knot callers \"CacheEvict\", the decorator and…",
-      "date": "2026-12-19",
-      "summary": "A query starting with @ now resolves the name after it.",
-      "highlights": [
-        "knot callers \"@Transactional\" and knot callers \"CacheEvict\", the decorator and annotation examples of docs/agent-skills/callers.md, found nothing (#161). A query starting with @ now resolves the name after it. A Java annotation type (public @interface CacheEvict) is indexed as an interface, and the method an annotation or a TypeScript/JavaScript decorator is written on references it (a member decorator sits beside the method in the class body, so only the class did).",
-        "A class implementing two same-named interfaces of different namespaces (: Qa.A.IStore, Qa.B.IStore) got IMPLEMENTS and OVERRIDES edges for the first only (#162). A base written with its namespace keeps it, so each resolves to its own interface; generic arguments and global:: are still dropped, and the IPascalCase heuristic reads the last segment.",
-        "Files with the .markdown extension were never discovered, although the Markdown parser handles them (#163).",
-        "VCC $Event and $Restrict reached nothing in the index (#165). $Event is now appended to its module's signature and $Restrict to the signature of the function, object or method before it; a $Restrict no longer closes the $Object its methods belong to."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
