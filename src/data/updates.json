@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-22T23:41:37.614Z",
+  "generatedAt": "2026-12-23T20:32:51.057Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.34.0",
+      "title": "One Rust file with a very long literal, such as a generated table of 100,000…",
+      "date": "2026-12-23",
+      "summary": "The pass looking for macro invocations called itself for every sibling; it now loops over them.",
+      "highlights": [
+        "One Rust file with a very long literal, such as a generated table of 100,000 elements, aborted knot-indexer with a stack overflow, and nothing of the repository was indexed (#197). The pass looking for macro invocations called itself for every sibling; it now loops over them.",
+        "impl Store for Disk {} written in another file than Disk made no IMPLEMENTS edge, so knot callers Store missed the implementer; nor did a trait or a type written as a path (impl crate::store::Store for crate::Disk {}) (#198). Each file now records its impl blocks, and after every run the edges are made from those of all files, for the traits of an indexed dependency too. A trait of a crate outside the index (std::error::Error) is not taken for a type of the repository with the same name.",
+        "A call or macro invocation written after a const, static or fn declared in a function body was attributed to that item, and the function was missing from the callers (#201). It now belongs to the innermost entity whose lines hold it.",
+        "Widget::make::<u8>(), Self::make::<u8>() and crate::parse::<u8>() made no CALLS edge (#202). They bind like their plain forms. A path into a crate outside the index (serde_yaml::from_str::<T>()) still binds to nothing."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.33.1",
@@ -84,20 +98,6 @@
         "Unit tests in deps_response cover dependency row validation, unrecognized shape rejection, forward and reverse transitive chain parity (app → mid → lib at max_depth=2) between REST rows and knot's MCP tree formatter, and OpenAPI schema documentation of depth and via."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.31.0",
-      "title": "knot panicked with exit status 101 (\"failed printing to stdout: Broken pipe\")…",
-      "date": "2026-12-19",
-      "summary": "Output is now written through utils::print_stdout, which ends the process quietly with status 0 on a closed pipe.",
-      "highlights": [
-        "knot panicked with exit status 101 (\"failed printing to stdout: Broken pipe\") when the reader of its output quit early, as in knot repos | head or knot deps R -o json | grep -q x (#168). Output is now written through utils::print_stdout, which ends the process quietly with status 0 on a closed pipe.",
-        "A lowercase decorator (@logged, @cached(60)) was not referenced by the method or class it decorates, so knot callers \"@logged\" listed nothing; only capitalised ones were (#169). The function a decorator names or calls is now referenced whatever its case; identifiers in its arguments still only when capitalised. JavaScript too.",
-        "A .properties value ending in an escaped backslash (win.path=C:\\\\dir\\\\) swallowed the next key as a continuation (#170). As java.util.Properties reads it, a line now continues only when it ends in an odd number of backslashes, and a comment line ending in one no longer swallows the next key either.",
-        "A ( inside a quoted VCC default value (STRING open = \"(\") left the parameter list open, so every following directive was joined into it and lost (#171). Parentheses inside double-quoted strings are no longer counted."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
