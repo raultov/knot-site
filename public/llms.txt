@@ -173,12 +173,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.35.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): The written type of a variable was ignored (#206) — v.len() with v: &Vec<u8> or &str was bound to the only len of the repository, and p.len() with p: &Pcm to nothing once a second type declared len, unless the variable was called pcm. (2026-12-24)
 - [v0.26.1 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): Repositories whose vectors are gone from Qdrant are indexed again without… — When Qdrant lost its data (a volume recreated, an older snapshot restored), every repository stayed indexed and search found nothing for up to KNOT_SERVER_MAX_INDEX_AGE_SECS. (2026-12-24)
 - [v1.34.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): One Rust file with a very long literal, such as a generated table of 100,000… — The pass looking for macro invocations called itself for every sibling; it now loops over them. (2026-12-23)
 - [v0.26.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.34.0 — , from 1.33.0 (#85; release notes of 1.33.1 and 1.34.0): knot#199 applies from the next sync. (2026-12-23)
 - [v1.33.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A caller indexed before its callee, or a class before its superclass, was never… — References were resolved for the files of a run only. (2026-12-22)
 - [v1.33.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A tree without a .git directory (a release tarball, a git archive export, a… — Its .gitignore files now apply as they do in a git work tree; those of the directories above it do not. (2026-12-22)
-- [v0.25.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.33.0 — , from 1.32.0 (release notes): knot#177, #179–#181 apply to an existing index at once, #185 and #186 from the next sync of the repository. (2026-12-22)
 
 ## Documentation
 

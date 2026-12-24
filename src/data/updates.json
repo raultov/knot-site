@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-24T15:24:10.991Z",
+  "generatedAt": "2026-12-24T20:09:08.087Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.35.0",
+      "title": "The written type of a variable was ignored (#206)",
+      "date": "2026-12-24",
+      "summary": "v.len() with v: &Vec<u8> or &str was bound to the only len of the repository, and p.len() with p: &Pcm to nothing once a second type declared len, unless the variable was called pcm.",
+      "highlights": [
+        "The written type of a variable was ignored (#206). v.len() with v: &Vec<u8> or &str was bound to the only len of the repository, and p.len() with p: &Pcm to nothing once a second type declared len, unless the variable was called pcm. The type a parameter or let writes, or the one a constructor or struct literal shows, now decides the target, inside macro bodies too. The methods of a trait are found on the types implementing it, where the trait is in scope, and on dyn Trait, impl Trait and bounded type parameters. A function or method without pub is called only from its module and those below it, a call of a closure variable names no function, x.load() no associated function without self, and std::thread::spawn no spawn of the repository. A method called inside a macro body follows the same rules as outside one: on a call chain (assert!(state.lock().await.is_ready())) it is no longer bound by its name alone, which linked every x.iter().len() to the only len of the repository.",
+        "use crate::prelude::Store; impl Store for Disk {} made no IMPLEMENTS edge when the prelude re-exports Store (pub use) and another module declares a trait of that name (#219). A trait is now followed through the pub use of the repository, glob and chained ones included, and so are the types a file references or calls methods on.",
+        "A call was bound to a same-named entity of another language, such as a Python len(x) to a Rust Pcm::len or frame.page() to a Markdown heading, and a homonym in another language left the calls of both unbound (#205). A call now stays within the languages that call each other (JavaScript and TypeScript, the JVM ones, C and C++). Rust still calls the C functions an extern block declares, C those Rust exports with #[no_mangle] or #[export_name = \"x\"], Python those of PyO3, and JavaScript those of wasm_bindgen and napi.",
+        "A JavaScript or TypeScript file re-indexed alone lost its edges to what it imports under another name (const Motor = require(\"./engine\"), import { Pump as Inlet }) until a --clean run (#204). Import aliases are now followed into the files the run does not read."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.26.1",
@@ -97,19 +111,6 @@
         "knot deps / list_repo_dependencies listed direct and transitive dependencies in one flat list (#173). A transitive dependency is now nested under the repository it comes through, each repository listed once under its shortest path, and every JSON row carries depth and via (null when direct) beside repo_name.",
         "The LANGUAGE of knot repos / list_repositories was the most common language of all entities, so puppeteer was markdown, spring-petclinic css and a Rust crate vendoring C++ cpp (#174). It is now the most common language of source code, within the family of the build system when present (cargo → Rust, maven/gradle → Java, Kotlin, Groovy, npm → TypeScript, JavaScript, nuget → C#); documentation, markup and stylesheets count only in a repository without code. A tie goes to the first name alphabetically instead of a random one.",
         "The Markdown answer of knot files / list_files names a single repository once above a | File | Entities | table instead of on every row (#175); a scope of several repositories keeps the column. -o json is unchanged."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.31.1",
-      "title": "The Markdown answer of knot endpoints / list_endpoints names the repository…",
-      "date": "2026-12-20",
-      "summary": "The spring-petclinic catalogue drops from 912 to 725 tokens.",
-      "highlights": [
-        "The Markdown answer of knot endpoints / list_endpoints names the repository once, above the table, when every endpoint belongs to one repository, instead of in a column on every row, and prints a handler without its package (OwnerController.showOwner), which the Location column already shows and knot callers resolves as an FQN suffix. The spring-petclinic catalogue drops from 912 to 725 tokens. With several repositories the Repository column stays; -o json is unchanged.",
-        "The token-efficiency table covers endpoints, deps and repos too: 14 tasks instead of 9, on spring-ai, puppeteer, knot, spring-petclinic (endpoints) and the knot and browser-control-mcp dependency graphs. 22 320 knot tokens against 257 326 read-the-code tokens, 91.3% less (≈ 11.5×). deps and an endpoint lookup save 94–99%, the endpoint catalogue of spring-petclinic 43% and repos 64%. files is left out of the table: it saves no tokens (its answer cost 14–23% more than rg --files | xargs wc -l), and the README says so.",
-        "scripts/token_savings_benchmark.py gains the files, endpoints, deps and repos task types (no files task is configured). Its greps run from the repository root, so they print relative paths: absolute ones had added 6 082 tokens to the read-the-code side of the nine original tasks. A knot command that fails or answers nothing now stops the run, where it was counted as a near-zero answer."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
