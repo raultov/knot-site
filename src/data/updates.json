@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-23T21:55:59.228Z",
+  "generatedAt": "2026-12-24T15:24:10.991Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.26.1",
+      "title": "Repositories whose vectors are gone from Qdrant are indexed again without…",
+      "date": "2026-12-24",
+      "summary": "When Qdrant lost its data (a volume recreated, an older snapshot restored), every repository stayed indexed and search found nothing for up to KNOT_SERVER_MAX_INDEX_AGE_SECS.",
+      "highlights": [
+        "Repositories whose vectors are gone from Qdrant are indexed again without waiting for the age rule (#89). When Qdrant lost its data (a volume recreated, an older snapshot restored), every repository stayed indexed and search found nothing for up to KNOT_SERVER_MAX_INDEX_AGE_SECS. A vector check now runs at startup and every KNOT_SERVER_POLL_INTERVAL_SECS: it names each repository that had vectors in the server's collection and has none, and syncs them, one at a time per node and leaving a slot of the job queue free. A repository last seen with vectors in another collection or of another model, or never seen with any, only gets a warning. The registry records where each repository was last seen with vectors, after every job and check, so a loss from before the upgrade is only warned about. A node on 0.26.0 or earlier drops that record when it rewrites the registry; the next check writes it again.",
+        "docker-compose.yml takes the host ports of its databases from KNOT_NEO4J_HTTP_PORT, KNOT_NEO4J_BOLT_PORT, KNOT_QDRANT_REST_PORT and KNOT_QDRANT_GRPC_PORT, with the same defaults, so that it can run next to knot's stack or that of another checkout.",
+        "Each checkout has E2E databases of its own, as in knot: a Compose project named after its path, on free ports picked for each run, as are those of the servers under test. Until now, a run removed the databases of any other one on the machine. A second run within one checkout stops with an error, where flock is installed. tests/docker-compose.e2e.yml only starts through the scripts: ./tests/e2e_db.sh up and down start and remove the databases by hand. KNOT_E2E_EXTERNAL_DB=1 keeps its default ports, and KNOT_E2E_*_PORT name others.",
+        "make check and CI check the E2E scripts (tests/lint_e2e_scripts.sh): each parses, and none fixes a port, a container name or a file in /tmp."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.34.0",
@@ -124,17 +138,6 @@
         "A registration over an emptied repos.json dropped every registration, and another repository's running job then deleted its index (#67). A registry file that read empty or did not parse was taken for an empty registry and saved with the new entry only; the running job of another repository then found it gone and removed its graph nodes, vectors and workspace directory. Every change to the registry now fails with an error naming the file instead (a registration answers 500), and the file is left as it is until it is restored, or deleted. A job that fails meanwhile does not wipe a never-indexed repository, since the registry cannot tell.",
         "Per-repo search and callers answered for a repository no longer registered (#68). GET /api/repos/:id/search and /callers returned the entities a job left behind after a DELETE; like explore, they now answer 404 for an id that is not registered.",
         "A restart wiped a local repository whose sync was queued or running (#69). A local source's mirror has no .git, so the sync was recovered as a Clone, whose wipe dropped the CALLS edges other repositories held into it. It is now resumed as an incremental sync when the mirror exists."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.22.0",
-      "title": "knot 1.29.0",
-      "date": "2026-12-17",
-      "summary": ", from 1.28.0: The entities and edges of knot#155 to knot#158 reach what is already indexed with a clean sync, or with the next sync that re-indexes the file; until then a C# explicit implementation…",
-      "highlights": [
-        "knot 1.29.0, from 1.28.0: The entities and edges of knot#155 to knot#158 reach what is already indexed with a clean sync, or with the next sync that re-indexes the file; until then a C# explicit implementation keeps its extra OVERRIDES edges."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
