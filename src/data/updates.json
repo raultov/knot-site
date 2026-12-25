@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T16:10:46.004Z",
+  "generatedAt": "2026-12-25T18:19:58.802Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -14,6 +14,20 @@
         "Nothing to index again. Library callers: run_find_callers, run_search_hybrid_context and QueryExt::find_references are unchanged; run_find_callers_with, run_search_hybrid_context_with and QueryExt::find_references_with are new and take the options."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.27.0",
+      "title": "knot 1.35.1",
+      "date": "2026-12-25",
+      "summary": ", from 1.34.0 (#94; release notes of 1.35.0 and 1.35.1): What concerns callers and search applies at once.",
+      "highlights": [
+        "knot 1.35.1, from 1.34.0 (#94; release notes of 1.35.0 and 1.35.1): What concerns callers and search applies at once. Repositories holding Rust, C, C++, JavaScript or TypeScript need a clean sync, once every node of a cluster is upgraded: until then their wrong edges stay, and a plain sync can miss calls to the methods of a trait.",
+        "The callers and search routes showed references made from repositories out of the registry (#94). A repository no longer registered whose data was still in Neo4j was listed among the callers of a registered one, and counted with its search results. total_targets, truncated and caller_count now leave it out.",
+        "The graph overview of a repository included entities of other ones (#90): a class or interface it extends came back as a node without an edge, and was counted. depth has no effect on the overview, and a failed read is an error instead of a partial graph.",
+        "The tooltip of the /graph viewer ran the markup in file paths, names and versions (#91), on the origin of the API. They are escaped, as is the kind in the details panel."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -124,20 +138,6 @@
         "GET /api/repos/:id/deps rejects unrecognized payload shapes with 500 instead of returning an empty 200 (#71). Previously, a non-array payload from knot was silently coerced into an empty dependencies array while skipping diagnostics. Dependency rows (repo_name, depth, via) are now validated before the emptiness and diagnostics check.",
         "README: the token-efficiency table follows knot's 2026-12-20 measurement (14 tasks over six of the seven MCP tools, 91.3% fewer tokens). The upgrade notes for v0.2.9 and v0.2.19 (knot 1.5.x) are dropped (they remain in this changelog); the callers route documents its http_calls bucket; the SSH key mounts of the docker run and multi-instance examples use /tmp/ssh_keys, which the entrypoint copies with the right permissions; the versioned installer URL, the quality-gate commands (--all-features, as in the Makefile), the curl walkthrough heading and the roadmap are brought up to date.",
         "Unit tests in deps_response cover dependency row validation, unrecognized shape rejection, forward and reverse transitive chain parity (app → mid → lib at max_depth=2) between REST rows and knot's MCP tree formatter, and OpenAPI schema documentation of depth and via."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.23.0",
-      "title": "knot 1.30.0",
-      "date": "2026-12-19",
-      "summary": ", from 1.29.0 (#70): The new entities and edges reach what is already indexed with a clean sync (POST /api/repos/:id/sync?clean=true, refused with 403 unless KNOT_SERVER_ALLOW_CLEAN_SYNC=true), or…",
-      "highlights": [
-        "knot 1.30.0, from 1.29.0 (#70): The new entities and edges reach what is already indexed with a clean sync (POST /api/repos/:id/sync?clean=true, refused with 403 unless KNOT_SERVER_ALLOW_CLEAN_SYNC=true), or with the next sync that re-indexes the file; until then callers of an annotation stay empty for unchanged files. In a cluster, upgrade every worker before requesting clean syncs. last_full_rebuild_knot_version records the knot version of the last full rebuild, not whether each file has been re-parsed since.",
-        "A registration over an emptied repos.json dropped every registration, and another repository's running job then deleted its index (#67). A registry file that read empty or did not parse was taken for an empty registry and saved with the new entry only; the running job of another repository then found it gone and removed its graph nodes, vectors and workspace directory. Every change to the registry now fails with an error naming the file instead (a registration answers 500), and the file is left as it is until it is restored, or deleted. A job that fails meanwhile does not wipe a never-indexed repository, since the registry cannot tell.",
-        "Per-repo search and callers answered for a repository no longer registered (#68). GET /api/repos/:id/search and /callers returned the entities a job left behind after a DELETE; like explore, they now answer 404 for an id that is not registered.",
-        "A restart wiped a local repository whose sync was queued or running (#69). A local source's mirror has no .git, so the sync was recovered as a Clone, whose wipe dropped the CALLS edges other repositories held into it. It is now resumed as an incremental sync when the mirror exists."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
