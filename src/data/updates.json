@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-12-24T20:09:08.087Z",
+  "generatedAt": "2026-12-25T16:10:46.004Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.35.1",
+      "title": "An embedder can name the repositories an answer may show, besides those of the…",
+      "date": "2026-12-25",
+      "summary": "knot-server keeps a registry, and its answers used repositories that had left it and were still in the graph (knot-server#94): callers since 1.35.0 as the declaring dependency, and in every version…",
+      "highlights": [
+        "An embedder can name the repositories an answer may show, besides those of the scope (ReferenceOptions::allowed_repos, SearchOptions::allowed_repos). knot-server keeps a registry, and its answers used repositories that had left it and were still in the graph (knot-server#94): callers since 1.35.0 as the declaring dependency, and in every version as the callers of a declaration in scope; search in the callers, subclasses and usages it counts with each result. Such a repository is no longer looked in, crossed to reach another one, listed nor counted, and total_targets and truncated leave it out. The CLI and the MCP server answer from every repository, as before.",
+        "Two ignored database tests (test_find_references_from_allowed_repositories_only, test_enrich_from_allowed_repositories_only) cover a dependency and a consumer left out, and a call bound to an override in one. knot-server's run_cross_repo_search_e2e.sh (D2–D4) covers its routes.",
+        "Nothing to index again. Library callers: run_find_callers, run_search_hybrid_context and QueryExt::find_references are unchanged; run_find_callers_with, run_search_hybrid_context_with and QueryExt::find_references_with are new and take the options."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.35.0",
@@ -99,20 +112,6 @@
         "SIGTERM did not stop the server while git waited on a silent remote (#77). A git still running at shutdown is now terminated, with the helpers it started."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.32.0",
-      "title": "A call through a parameter or local typed by an interface…",
-      "date": "2026-12-20",
-      "summary": "Parameters and locals now give a receiver its declared type, as fields already did; a var local takes the type its new T(...) creates, and either shadows a same-named field.",
-      "highlights": [
-        "A call through a parameter or local typed by an interface (void UseArchive(IArchive a) { a.Save(2); }) was bound by name, so with two interfaces declaring Save it could land on the other one: knot callers IStore.Save listed UseArchive and IArchive.Save listed nothing (#172). Parameters and locals now give a receiver its declared type, as fields already did; a var local takes the type its new T(...) creates, and either shadows a same-named field.",
-        "knot deps / list_repo_dependencies listed direct and transitive dependencies in one flat list (#173). A transitive dependency is now nested under the repository it comes through, each repository listed once under its shortest path, and every JSON row carries depth and via (null when direct) beside repo_name.",
-        "The LANGUAGE of knot repos / list_repositories was the most common language of all entities, so puppeteer was markdown, spring-petclinic css and a Rust crate vendoring C++ cpp (#174). It is now the most common language of source code, within the family of the build system when present (cargo → Rust, maven/gradle → Java, Kotlin, Groovy, npm → TypeScript, JavaScript, nuget → C#); documentation, markup and stylesheets count only in a repository without code. A tie goes to the first name alphabetically instead of a random one.",
-        "The Markdown answer of knot files / list_files names a single repository once above a | File | Entities | table instead of on every row (#175); a scope of several repositories keeps the column. -o json is unchanged."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
