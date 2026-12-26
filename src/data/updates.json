@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:48:31.194Z",
+  "generatedAt": "2026-12-26T14:23:55.677Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -29,6 +29,20 @@
         "An enum had no IMPLEMENTS edge to its interfaces, nor its methods an OVERRIDES one (#220)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.28.0",
+      "title": "POST /api/sync/outdated clean-syncs the repositories an older knot built…",
+      "date": "2026-12-26",
+      "summary": "One at a time, on one node of the cluster, leaving a slot of the job queue free.",
+      "highlights": [
+        "POST /api/sync/outdated clean-syncs the repositories an older knot built, libraries before their consumers (#100). One at a time, on one node of the cluster, leaving a slot of the job queue free. When a library fails, those depending on it are not requested and the others go on. dry_run=true returns the plan, and GET /api/sync/outdated shows how the run goes. It needs KNOT_SERVER_ALLOW_CLEAN_SYNC=true, as any clean sync.",
+        "knot 1.37.0, from 1.35.1 (#99; release notes of 1.36.0 and 1.37.0): Upgrade every node, then clean-sync every repository holding source code, libraries first (POST /api/sync/outdated?repo=all): some names change, such as those of the Rust methods a trait defines, or of the members of a Kotlin object expression.",
+        "/metrics kept the gauges of a deleted repository (#95), so the age of its last index grew for ever in Grafana. They go with the repository, on every node.",
+        "A DELETE during a Neo4j or Qdrant outage answered 200, left the index there and could not be repeated (#96). It now answers 503 and deletes nothing. If a store fails halfway, the repository stays registered, in error, and the DELETE can be repeated. A client that hangs up no longer cuts a delete short."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -124,20 +138,6 @@
         "A failed git clone, git fetch or git reset reports git's own message in last_error, not only its exit code.",
         "A remote that accepts the connection and never answers held the worker for ever (#73), and every repository queued behind it. The check before a fresh clone now gives up after 30 s, like the change check, and a clone or fetch once it makes no progress for 10 minutes; the job ends in error.",
         "SIGTERM did not stop the server while git waited on a silent remote (#77). A git still running at shutdown is now terminated, with the helpers it started."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.24.0",
-      "title": "knot 1.32.0",
-      "date": "2026-12-20",
-      "summary": ", from 1.30.0 (#71): For existing C# repositories to pick up the fixed interface-parameter/local call edges of knot#172 (and TypeScript/JavaScript lowercase decorator edges of knot#169), run a clean…",
-      "highlights": [
-        "knot 1.32.0, from 1.30.0 (#71): For existing C# repositories to pick up the fixed interface-parameter/local call edges of knot#172 (and TypeScript/JavaScript lowercase decorator edges of knot#169), run a clean sync (POST /api/repos/:id/sync?clean=true, which requires KNOT_SERVER_ALLOW_CLEAN_SYNC=true) after every node in the cluster has been upgraded, or wait for the next sync that re-parses the file. Do not re-register repositories to rebuild them: re-registration drops incoming cross-repository edges. The deps, list_repositories, and list_files/list_endpoints changes require no re-index, though a repository's reported language can change on next sync without edits.",
-        "GET /api/repos/:id/deps rejects unrecognized payload shapes with 500 instead of returning an empty 200 (#71). Previously, a non-array payload from knot was silently coerced into an empty dependencies array while skipping diagnostics. Dependency rows (repo_name, depth, via) are now validated before the emptiness and diagnostics check.",
-        "README: the token-efficiency table follows knot's 2026-12-20 measurement (14 tasks over six of the seven MCP tools, 91.3% fewer tokens). The upgrade notes for v0.2.9 and v0.2.19 (knot 1.5.x) are dropped (they remain in this changelog); the callers route documents its http_calls bucket; the SSH key mounts of the docker run and multi-instance examples use /tmp/ssh_keys, which the entrypoint copies with the right permissions; the versioned installer URL, the quality-gate commands (--all-features, as in the Makefile), the curl walkthrough heading and the roadmap are brought up to date.",
-        "Unit tests in deps_response cover dependency row validation, unrecognized shape rejection, forward and reverse transitive chain parity (app → mid → lib at max_depth=2) between REST rows and knot's MCP tree formatter, and OpenAPI schema documentation of depth and via."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
