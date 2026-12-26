@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-26T14:23:55.677Z",
+  "generatedAt": "2026-12-26T22:13:13.709Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.38.0",
+      "title": "Objective-C and Objective-C++ (#244): .m, .mm and the headers holding…",
+      "date": "2026-12-26",
+      "summary": "Classes, protocols, categories, methods and properties are entities (objc_class, objc_protocol, objc_category, objc_method, objc_property), and messages, property accesses, @selectors, superclasses…",
+      "highlights": [
+        "Objective-C and Objective-C++ (#244): .m, .mm and the headers holding Objective-C. Classes, protocols, categories, methods and properties are entities (objc_class, objc_protocol, objc_category, objc_method, objc_property), and messages, property accesses, @selectors, superclasses and protocols are edges, across Objective-C, C and C++. A method is named by its selector, Motor::startWithSpeed:, with the :: of the other C languages; knot callers takes Motor.startWithSpeed: too. On the sources of AFNetworking, SDWebImage, fmdb and ComponentKit, 790 files, less than 0.03 % of the bytes are not read. A header holding Objective-C used to be read as C or C++. MATLAB files, which have the extension .m too, declare nothing.",
+        "A type found through a using was bound to a type of the same name in TypeScript, Python or C++ (#245). A type is now looked for among those of the languages the file can use, in every language.",
+        "A method an object or a constructor function lacks was bound to that of another object of its file (#246). It is that of what the object is made of ({ ...base }) or of the prototype it inherits (Object.create, util.inherits), or no edge.",
+        "p.store.open(), on an object in a class field, had no caller when it is written in the file of the class (#247)."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.37.0",
@@ -98,20 +112,6 @@
         "make check and CI check the E2E scripts (tests/lint_e2e_scripts.sh): each parses, and none fixes a port, a container name or a file in /tmp."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.34.0",
-      "title": "One Rust file with a very long literal, such as a generated table of 100,000…",
-      "date": "2026-12-23",
-      "summary": "The pass looking for macro invocations called itself for every sibling; it now loops over them.",
-      "highlights": [
-        "One Rust file with a very long literal, such as a generated table of 100,000 elements, aborted knot-indexer with a stack overflow, and nothing of the repository was indexed (#197). The pass looking for macro invocations called itself for every sibling; it now loops over them.",
-        "impl Store for Disk {} written in another file than Disk made no IMPLEMENTS edge, so knot callers Store missed the implementer; nor did a trait or a type written as a path (impl crate::store::Store for crate::Disk {}) (#198). Each file now records its impl blocks, and after every run the edges are made from those of all files, for the traits of an indexed dependency too. A trait of a crate outside the index (std::error::Error) is not taken for a type of the repository with the same name.",
-        "A call or macro invocation written after a const, static or fn declared in a function body was attributed to that item, and the function was missing from the callers (#201). It now belongs to the innermost entity whose lines hold it.",
-        "Widget::make::<u8>(), Self::make::<u8>() and crate::parse::<u8>() made no CALLS edge (#202). They bind like their plain forms. A path into a crate outside the index (serde_yaml::from_str::<T>()) still binds to nothing."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
