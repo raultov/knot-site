@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-27T15:20:45.841Z",
+  "generatedAt": "2026-12-27T21:59:36.608Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.39.0",
+      "title": "A method that a constructor function lacks was bound to that of another…",
+      "date": "2026-12-27",
+      "summary": "The parent is now followed to where it is declared: through imports and require, in a package (util.inherits(Valve, events.EventEmitter)), through the variables holding it and, between scripts, by…",
+      "highlights": [
+        "A method that a constructor function lacks was bound to that of another function of its file when its parent is not in the file (#253). The parent is now followed to where it is declared: through imports and require, in a package (util.inherits(Valve, events.EventEmitter)), through the variables holding it and, between scripts, by its global name. valve.run() is bound to the run it inherits, wherever that is, or has no edge; only a parent the file does not tell (util.inherits(Valve, make())) leaves the method looked for by its name. What a prototype is given (Object.assign(Valve.prototype, base), $.extend(…)) hides what it inherits, and a method of an object nested in it is none of its function.",
+        "A script using the name of a Python class (new Tank().spin()) was bound to the methods of that class.",
+        "knot callers Motor.boost, the dotted name of a method of Objective-C without arguments, found nothing (#254).",
+        "knot files --path . listed nothing, and neither did the absolute path of the root, given to knot search too (#255). Both restrict nothing now, in the tools of the MCP server as well."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.28.1",
@@ -98,20 +112,6 @@
         "The tooltip of the /graph viewer ran the markup in file paths, names and versions (#91), on the origin of the API. They are escaped, as is the kind in the details panel."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.35.0",
-      "title": "The written type of a variable was ignored (#206)",
-      "date": "2026-12-24",
-      "summary": "v.len() with v: &Vec<u8> or &str was bound to the only len of the repository, and p.len() with p: &Pcm to nothing once a second type declared len, unless the variable was called pcm.",
-      "highlights": [
-        "The written type of a variable was ignored (#206). v.len() with v: &Vec<u8> or &str was bound to the only len of the repository, and p.len() with p: &Pcm to nothing once a second type declared len, unless the variable was called pcm. The type a parameter or let writes, or the one a constructor or struct literal shows, now decides the target, inside macro bodies too. The methods of a trait are found on the types implementing it, where the trait is in scope, and on dyn Trait, impl Trait and bounded type parameters. A function or method without pub is called only from its module and those below it, a call of a closure variable names no function, x.load() no associated function without self, and std::thread::spawn no spawn of the repository. A method called inside a macro body follows the same rules as outside one: on a call chain (assert!(state.lock().await.is_ready())) it is no longer bound by its name alone, which linked every x.iter().len() to the only len of the repository.",
-        "use crate::prelude::Store; impl Store for Disk {} made no IMPLEMENTS edge when the prelude re-exports Store (pub use) and another module declares a trait of that name (#219). A trait is now followed through the pub use of the repository, glob and chained ones included, and so are the types a file references or calls methods on.",
-        "A call was bound to a same-named entity of another language, such as a Python len(x) to a Rust Pcm::len or frame.page() to a Markdown heading, and a homonym in another language left the calls of both unbound (#205). A call now stays within the languages that call each other (JavaScript and TypeScript, the JVM ones, C and C++). Rust still calls the C functions an extern block declares, C those Rust exports with #[no_mangle] or #[export_name = \"x\"], Python those of PyO3, and JavaScript those of wasm_bindgen and napi.",
-        "A JavaScript or TypeScript file re-indexed alone lost its edges to what it imports under another name (const Motor = require(\"./engine\"), import { Pump as Inlet }) until a --clean run (#204). Import aliases are now followed into the files the run does not read."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
