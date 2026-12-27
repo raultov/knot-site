@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-26T22:13:13.709Z",
+  "generatedAt": "2026-12-27T15:20:45.841Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.28.1",
+      "title": "The dry run of POST /api/sync/outdated tells which languages each repository…",
+      "date": "2026-12-27",
+      "summary": "(#104): extensions counts the files of its last index by extension ({\"java\": 120, \"ts\": 34}, null when unknown), next to last_full_rebuild_knot_version.",
+      "highlights": [
+        "The dry run of POST /api/sync/outdated tells which languages each repository holds (#104): extensions counts the files of its last index by extension ({\"java\": 120, \"ts\": 34}, null when unknown), next to last_full_rebuild_knot_version. When an upgrade note names some languages only, the ids to send in repo can be picked from one answer. What is planned, and a run, do not change.",
+        "Objective-C entities have a category in /graph: classes and categories, protocols, and methods and properties show like those of the other languages.",
+        "knot 1.38.0, from 1.37.0 (#103; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or C#, or headers with Objective-C. The upgrade note in the README picks them from the dry run.",
+        "POST /api/sync/outdated rebuilt a consumer before its library when a clean pass of the library had been cut short (#102), and its calls into the library were lost. A clean pass now leaves the repository and its dependencies in the graph until they are written again. A repository the graph does not know, as 0.28.0 could leave one, goes before the others."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.38.0",
@@ -124,20 +138,6 @@
         "A sync clones a repository again when its checkout is incomplete, or is of another URL than the registered one, after the same check of the source as a registration's. It used to do so only for a missing checkout.",
         "On NFSv4, Amazon EFS included, a repository left unfinished by a restart or a crash was never recovered (#86). Its free lock read as held, so neither a restart, the stuck check nor a sync ran a job for it, and the change check never synced anything. A lock that cannot be probed for another reason still counts as held, and is now logged.",
         "A job queued on a node that died blocked its repository on every other node (#79). They answered that a job was already queued, and ran none. A node asked for a sync, a webhook push or a registration now queues a job of its own unless it has one."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.25.0",
-      "title": "knot 1.33.0",
-      "date": "2026-12-22",
-      "summary": ", from 1.32.0 (release notes): knot#177, #179–#181 apply to an existing index at once, #185 and #186 from the next sync of the repository.",
-      "highlights": [
-        "knot 1.33.0, from 1.32.0 (release notes): knot#177, #179–#181 apply to an existing index at once, #185 and #186 from the next sync of the repository. The entities and edges of #178, #183, #184, #187 and #190 appear on a clean sync, or on the next sync that re-parses the file; edges lost by an earlier version come back with a clean sync only. In a cluster, upgrade every node first.",
-        "A failed git clone, git fetch or git reset reports git's own message in last_error, not only its exit code.",
-        "A remote that accepts the connection and never answers held the worker for ever (#73), and every repository queued behind it. The check before a fresh clone now gives up after 30 s, like the change check, and a clone or fetch once it makes no progress for 10 minutes; the job ends in error.",
-        "SIGTERM did not stop the server while git waited on a silent remote (#77). A git still running at shutdown is now terminated, with the helpers it started."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
