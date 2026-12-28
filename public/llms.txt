@@ -173,12 +173,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v0.28.2 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.39.0 — , from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. (2026-12-28)
 - [v1.39.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A method that a constructor function lacks was bound to that of another… — The parent is now followed to where it is declared: through imports and require, in a package (util.inherits(Valve, events.EventEmitter)), through the variables holding it and, between scripts, by… (2026-12-27)
 - [v0.28.1 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): The dry run of POST /api/sync/outdated tells which languages each repository… — (#104): extensions counts the files of its last index by extension ({"java": 120, "ts": 34}, null when unknown), next to last_full_rebuild_knot_version. (2026-12-27)
 - [v1.38.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): Objective-C and Objective-C++ (#244): .m, .mm and the headers holding… — Classes, protocols, categories, methods and properties are entities (objc_class, objc_protocol, objc_category, objc_method, objc_property), and messages, property accesses, @selectors, superclasses… (2026-12-26)
 - [v1.37.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): The type of a field or of a return value written in another file was not… — r.getUsage().total() calls the total of the type getUsage returns, whatever other types declare one, and o.log.info(), all[0].info(), all.forEach((it) => it.info()) and for (var u : r.getAll())… (2026-12-26)
 - [v1.36.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): super.m() written in an override of m was bound to that override, so the method… — It now starts above the class, or at the type it names (Left.super.m(), super<Left>.m(), super@Outer.m()), and is bound to nothing when no indexed supertype declares m, where it used to reach any… (2026-12-26)
-- [v0.28.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): POST /api/sync/outdated clean-syncs the repositories an older knot built… — One at a time, on one node of the cluster, leaving a slot of the job queue free. (2026-12-26)
 
 ## Documentation
 

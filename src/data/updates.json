@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-27T21:59:36.608Z",
+  "generatedAt": "2026-12-28T15:34:21.484Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.28.2",
+      "title": "knot 1.39.0",
+      "date": "2026-12-28",
+      "summary": ", from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C.",
+      "highlights": [
+        "knot 1.39.0, from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. The upgrade note in the README picks them from the dry run.",
+        "A webhook_secret that starts or ends with whitespace is rejected with 400 (#108), as an empty one is. HTTP drops that whitespace from the header GitLab's token comes in, so no delivery could match it.",
+        "A repository that commits .knot as a symlink, or a symlink in it, no longer overwrites another repository's index state, or any other file the server can write (#105). A .knot that a repository commits is left out of its checkout, and the server's own is kept through each sync. The next job removes the links an earlier version left there, and logs where each led.",
+        "A repository that commits its own .knot/index_state.json kept the entities of deleted files, because each sync took that state for the server's (#105). A clean sync removes those that are left."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.39.0",
@@ -124,20 +138,6 @@
         "docker-compose.yml takes the host ports of its databases from KNOT_NEO4J_HTTP_PORT, KNOT_NEO4J_BOLT_PORT, KNOT_QDRANT_REST_PORT and KNOT_QDRANT_GRPC_PORT, with the same defaults, so that it can run next to knot's stack or that of another checkout.",
         "Each checkout has E2E databases of its own, as in knot: a Compose project named after its path, on free ports picked for each run, as are those of the servers under test. Until now, a run removed the databases of any other one on the machine. A second run within one checkout stops with an error, where flock is installed. tests/docker-compose.e2e.yml only starts through the scripts: ./tests/e2e_db.sh up and down start and remove the databases by hand. KNOT_E2E_EXTERNAL_DB=1 keeps its default ports, and KNOT_E2E_*_PORT name others.",
         "make check and CI check the E2E scripts (tests/lint_e2e_scripts.sh): each parses, and none fixes a port, a container name or a file in /tmp."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.26.0",
-      "title": "knot 1.34.0",
-      "date": "2026-12-23",
-      "summary": ", from 1.33.0 (#85; release notes of 1.33.1 and 1.34.0): knot#199 applies from the next sync.",
-      "highlights": [
-        "knot 1.34.0, from 1.33.0 (#85; release notes of 1.33.1 and 1.34.0): knot#199 applies from the next sync. The rest reaches an existing index as its files are indexed again, or with a clean sync, which a C or C++ repository with a file that includes a source file (#include \"impl.c\") needs. An edge already missing comes back when a sync changes the declaration it leads to, or with a clean sync. In a cluster, upgrade every node first.",
-        "A sync clones a repository again when its checkout is incomplete, or is of another URL than the registered one, after the same check of the source as a registration's. It used to do so only for a missing checkout.",
-        "On NFSv4, Amazon EFS included, a repository left unfinished by a restart or a crash was never recovered (#86). Its free lock read as held, so neither a restart, the stuck check nor a sync ran a job for it, and the change check never synced anything. A lock that cannot be probed for another reason still counts as held, and is now logged.",
-        "A job queued on a node that died blocked its repository on every other node (#79). They answered that a job was already queued, and ran none. A node asked for a sync, a webhook push or a registration now queues a job of its own unless it has one."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
