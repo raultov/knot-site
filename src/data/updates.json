@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-28T15:34:21.484Z",
+  "generatedAt": "2026-12-28T20:15:36.140Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.39.1",
+      "title": "A Maven project that leaves its groupId to its <parent> had no build identity…",
+      "date": "2026-12-28",
+      "summary": "It has the groupId and the version of its parent when it writes none of its own.",
+      "highlights": [
+        "A Maven project that leaves its groupId to its <parent> had no build identity, so knot deps linked none of its consumers (#261). It has the groupId and the version of its parent when it writes none of its own.",
+        "A dependency inside a /* … */ block of several lines in a build.gradle was linked as if it were live (#263). Nothing is read from a comment any more: dependencies, plugins, tasks, group, version, rootProject.name, and the stages and steps of a Jenkinsfile.",
+        "A renamed dependency was linked to the repository called like its alias, not to the one it is on. net = { package = \"acme-net\" } in a Cargo.toml is on acme-net, also when a workspace renames it for its members (#264), and \"kit\": \"npm:@acme/ui-kit@^1.0.0\" in a package.json on @acme/ui-kit, whose functions the files importing kit call (#265). The signature of the dependency tells its alias. A dependency taken with workspace = true has the version its workspace gives it, serde:1.0 where it was serde:unknown.",
+        "With KNOT_REPO_PATH set, an absolute path under the current directory was read as one of the checkout, so knot files --path listed every file for a directory outside it (#266). The current directory is the root when KNOT_REPO_PATH is unset, and only then."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.28.2",
@@ -99,19 +113,6 @@
         "A DELETE during a Neo4j or Qdrant outage answered 200, left the index there and could not be repeated (#96). It now answers 503 and deletes nothing. If a store fails halfway, the repository stays registered, in error, and the DELETE can be repeated. A client that hangs up no longer cuts a delete short."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.35.1",
-      "title": "An embedder can name the repositories an answer may show, besides those of the…",
-      "date": "2026-12-25",
-      "summary": "knot-server keeps a registry, and its answers used repositories that had left it and were still in the graph (knot-server#94): callers since 1.35.0 as the declaring dependency, and in every version…",
-      "highlights": [
-        "An embedder can name the repositories an answer may show, besides those of the scope (ReferenceOptions::allowed_repos, SearchOptions::allowed_repos). knot-server keeps a registry, and its answers used repositories that had left it and were still in the graph (knot-server#94): callers since 1.35.0 as the declaring dependency, and in every version as the callers of a declaration in scope; search in the callers, subclasses and usages it counts with each result. Such a repository is no longer looked in, crossed to reach another one, listed nor counted, and total_targets and truncated leave it out. The CLI and the MCP server answer from every repository, as before.",
-        "Two ignored database tests (test_find_references_from_allowed_repositories_only, test_enrich_from_allowed_repositories_only) cover a dependency and a consumer left out, and a call bound to an override in one. knot-server's run_cross_repo_search_e2e.sh (D2–D4) covers its routes.",
-        "Nothing to index again. Library callers: run_find_callers, run_search_hybrid_context and QueryExt::find_references are unchanged; run_find_callers_with, run_search_hybrid_context_with and QueryExt::find_references_with are new and take the options."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
