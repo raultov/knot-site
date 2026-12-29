@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-28T20:15:36.140Z",
+  "generatedAt": "2026-12-29T15:03:53.087Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.28.3",
+      "title": "A run of POST /api/sync/outdated names the consumers it rebuilt before a…",
+      "date": "2026-12-29",
+      "summary": "A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library.",
+      "highlights": [
+        "A run of POST /api/sync/outdated names the consumers it rebuilt before a library newly linked to them (#121). A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library. Once the run has ended, possible_follow_ups lists these pairs ({\"consumer\": \"app\", \"library\": \"lib\"}): a clean sync of each consumer is enough. possible_follow_ups_error says why when Neo4j does not tell them.",
+        "knot 1.39.1, from 1.39.0 (#120; release notes): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+        "A registration whose body does not parse answers 400 (#118), no longer 415 or 422, which openapi.json did not declare.",
+        "A node of a cluster reported its own old run, completed at 100%, as the progress of another node's (#113), during that run and after it, and for a repository registered anew under the same id. While a job fetches the source, /progress is idle instead of the end of the run before."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.39.1",
@@ -125,20 +139,6 @@
         "The callers and search routes showed references made from repositories out of the registry (#94). A repository no longer registered whose data was still in Neo4j was listed among the callers of a registered one, and counted with its search results. total_targets, truncated and caller_count now leave it out.",
         "The graph overview of a repository included entities of other ones (#90): a class or interface it extends came back as a node without an edge, and was counted. depth has no effect on the overview, and a failed read is an error instead of a partial graph.",
         "The tooltip of the /graph viewer ran the markup in file paths, names and versions (#91), on the origin of the API. They are escaped, as is the kind in the details panel."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.26.1",
-      "title": "Repositories whose vectors are gone from Qdrant are indexed again without…",
-      "date": "2026-12-24",
-      "summary": "When Qdrant lost its data (a volume recreated, an older snapshot restored), every repository stayed indexed and search found nothing for up to KNOT_SERVER_MAX_INDEX_AGE_SECS.",
-      "highlights": [
-        "Repositories whose vectors are gone from Qdrant are indexed again without waiting for the age rule (#89). When Qdrant lost its data (a volume recreated, an older snapshot restored), every repository stayed indexed and search found nothing for up to KNOT_SERVER_MAX_INDEX_AGE_SECS. A vector check now runs at startup and every KNOT_SERVER_POLL_INTERVAL_SECS: it names each repository that had vectors in the server's collection and has none, and syncs them, one at a time per node and leaving a slot of the job queue free. A repository last seen with vectors in another collection or of another model, or never seen with any, only gets a warning. The registry records where each repository was last seen with vectors, after every job and check, so a loss from before the upgrade is only warned about. A node on 0.26.0 or earlier drops that record when it rewrites the registry; the next check writes it again.",
-        "docker-compose.yml takes the host ports of its databases from KNOT_NEO4J_HTTP_PORT, KNOT_NEO4J_BOLT_PORT, KNOT_QDRANT_REST_PORT and KNOT_QDRANT_GRPC_PORT, with the same defaults, so that it can run next to knot's stack or that of another checkout.",
-        "Each checkout has E2E databases of its own, as in knot: a Compose project named after its path, on free ports picked for each run, as are those of the servers under test. Until now, a run removed the databases of any other one on the machine. A second run within one checkout stops with an error, where flock is installed. tests/docker-compose.e2e.yml only starts through the scripts: ./tests/e2e_db.sh up and down start and remove the databases by hand. KNOT_E2E_EXTERNAL_DB=1 keeps its default ports, and KNOT_E2E_*_PORT name others.",
-        "make check and CI check the E2E scripts (tests/lint_e2e_scripts.sh): each parses, and none fixes a port, a container name or a file in /tmp."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
