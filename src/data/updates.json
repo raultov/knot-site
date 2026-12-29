@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-29T15:03:53.087Z",
+  "generatedAt": "2026-12-29T18:50:40.331Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.39.2",
+      "title": "A Maven dependency written ${project.groupId}:core was linked to nothing (#270)",
+      "date": "2026-12-29",
+      "summary": "An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of…",
+      "highlights": [
+        "A Maven dependency written ${project.groupId}:core was linked to nothing (#270). An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of its dependencies and of its plugins: checkstyle:12.3.1 where it was checkstyle:${checkstyle.version}. A property that only a parent POM declares stays as it is written.",
+        "The group or the version a task sets above those of the project in a build.gradle was taken for the project's, whose consumers were not linked (#273). Only what the project sets counts, in allprojects, an if or a try too, and what subprojects sets when nothing else does.",
+        "The dependencies of some targets alone, [target.'cfg(unix)'.dependencies] in a Cargo.toml (#276), and the optionalDependencies of a package.json (#277) were not dependencies. Their signature tells them from the others: target: cfg(unix), scope: optional.",
+        "A Maven plugin without a groupId was not indexed (#271). It is one of org.apache.maven.plugins."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.28.3",
@@ -97,20 +111,6 @@
         "A function handed over as a value (register(handle)) had no edge in C, C++, C#, Kotlin, Python and Rust (#237). It has a REFERENCES one, also when it is given to a field, an event (bus.Done += OnDone), a list or the caller.",
         "The arrow functions of an object, those given to a prototype and declare function were no entities, and what they call was called by the constant holding them (#236). A function given as a JSX attribute (onClick={onSave}) has its edge. A method of an object that is a class field is Page.store.open; it was Page.open.",
         "A typedef or a using name of a header was not followed in the files including it (#240). A function of K&R C without a type had no entity, and the assembler of a header took the functions after it: in the headers of Linux 7.0, 137 functions and 130 macros more are found."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.36.0",
-      "title": "super.m() written in an override of m was bound to that override, so the method…",
-      "date": "2026-12-26",
-      "summary": "It now starts above the class, or at the type it names (Left.super.m(), super<Left>.m(), super@Outer.m()), and is bound to nothing when no indexed supertype declares m, where it used to reach any…",
-      "highlights": [
-        "super.m() written in an override of m was bound to that override, so the method above lost its caller (#221, #227). It now starts above the class, or at the type it names (Left.super.m(), super<Left>.m(), super@Outer.m()), and is bound to nothing when no indexed supertype declares m, where it used to reach any type that does.",
-        "repo!!.find() lost its receiver and was bound to the caller's own find (#227). It binds as repo?.find() does.",
-        "class Screen : LoginContract.View was linked to LoginContract, and its methods to nothing (#226). A supertype written through its outer type or with its package is now that type, and the methods of the class override its own. An annotated, fun, expect or external interface was indexed as a class; it is an interface.",
-        "An enum had no IMPLEMENTS edge to its interfaces, nor its methods an OVERRIDES one (#220)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
