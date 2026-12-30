@@ -1,7 +1,19 @@
 {
-  "generatedAt": "2026-12-29T18:50:40.331Z",
+  "generatedAt": "2026-12-30T09:15:08.019Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.28.4",
+      "title": "The credentials of a repository URL were shown by the API",
+      "date": "2026-12-30",
+      "summary": ", which has no authentication, in the url of GET /api/repos and GET /api/repos/{id}, in last_error when a clone or a fetch failed, and in the log that /api/logs serves.",
+      "highlights": [
+        "The credentials of a repository URL were shown by the API, which has no authentication, in the url of GET /api/repos and GET /api/repos/{id}, in last_error when a clone or a fetch failed, and in the log that /api/logs serves. A URL such as https://<token>@host/repo.git now has *** there in their place, also in the errors an earlier version recorded. A client that finds a repository by such a URL has to use its id. Revoke a token that was registered in a URL: earlier logs still have it, and so do repos.json and the checkout's .git/config.",
+        "CodeQL leaves out the unit tests (#[cfg(test)]), whose made-up secrets it reported."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.39.2",
@@ -125,20 +137,6 @@
         "knot 1.37.0, from 1.35.1 (#99; release notes of 1.36.0 and 1.37.0): Upgrade every node, then clean-sync every repository holding source code, libraries first (POST /api/sync/outdated?repo=all): some names change, such as those of the Rust methods a trait defines, or of the members of a Kotlin object expression.",
         "/metrics kept the gauges of a deleted repository (#95), so the age of its last index grew for ever in Grafana. They go with the repository, on every node.",
         "A DELETE during a Neo4j or Qdrant outage answered 200, left the index there and could not be repeated (#96). It now answers 503 and deletes nothing. If a store fails halfway, the repository stays registered, in error, and the DELETE can be repeated. A client that hangs up no longer cuts a delete short."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.27.0",
-      "title": "knot 1.35.1",
-      "date": "2026-12-25",
-      "summary": ", from 1.34.0 (#94; release notes of 1.35.0 and 1.35.1): What concerns callers and search applies at once.",
-      "highlights": [
-        "knot 1.35.1, from 1.34.0 (#94; release notes of 1.35.0 and 1.35.1): What concerns callers and search applies at once. Repositories holding Rust, C, C++, JavaScript or TypeScript need a clean sync, once every node of a cluster is upgraded: until then their wrong edges stay, and a plain sync can miss calls to the methods of a trait.",
-        "The callers and search routes showed references made from repositories out of the registry (#94). A repository no longer registered whose data was still in Neo4j was listed among the callers of a registered one, and counted with its search results. total_targets, truncated and caller_count now leave it out.",
-        "The graph overview of a repository included entities of other ones (#90): a class or interface it extends came back as a node without an edge, and was counted. depth has no effect on the overview, and a failed read is an error instead of a partial graph.",
-        "The tooltip of the /graph viewer ran the markup in file paths, names and versions (#91), on the origin of the API. They are escaped, as is the kind in the details panel."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
