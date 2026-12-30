@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-30T13:03:07.241Z",
+  "generatedAt": "2026-12-30T15:53:32.353Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.39.4",
+      "title": "A constant built from those of a third file had no value in another one (#286)",
+      "date": "2026-12-30",
+      "summary": "With ITEMS = Base.API + \"/items\" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service.",
+      "highlights": [
+        "A constant built from those of a third file had no value in another one (#286). With ITEMS = Base.API + \"/items\" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service. Each name is now looked for from the file that writes it, through as many files as it takes, what Paths inherits from a class of another file included. A property of the configuration that such a constant holds is read too: a route shows it as <api.base>, and a declarative client takes its URL from it.",
+        "When two modules of a repository declare a class of the same package and name, a route took its constants from the first of them by path (#287). orders could be listed under the paths of billing, and its HTTP clients linked to that service. A route or a client now has the constants of its own module, else those of the nearest one, in Java and in Kotlin, whatever files the run indexes.",
+        "A constant whose regular expression has a <, as in {path: (?<=/).*}, had no value (#288). Its route was listed as /<BrowseResource.URI>, and its HTTP client calls were lost. It has its path, without the patterns.",
+        "run_java_e2e.sh has a case for each of the three, run_http_clients_e2e.sh Tests 410 and 411 for the clients, and run_incremental_e2e.sh Tests 42 and 43 for the edits of the other files. run_index_lifecycle_e2e.sh Test 7 no longer reads the log of the run before, which made it fail at times on a busy machine."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.39.3",
@@ -125,20 +139,6 @@
         "POST /api/sync/outdated rebuilt a consumer before its library when a clean pass of the library had been cut short (#102), and its calls into the library were lost. A clean pass now leaves the repository and its dependencies in the graph until they are written again. A repository the graph does not know, as 0.28.0 could leave one, goes before the others."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.38.0",
-      "title": "Objective-C and Objective-C++ (#244): .m, .mm and the headers holding…",
-      "date": "2026-12-26",
-      "summary": "Classes, protocols, categories, methods and properties are entities (objc_class, objc_protocol, objc_category, objc_method, objc_property), and messages, property accesses, @selectors, superclasses…",
-      "highlights": [
-        "Objective-C and Objective-C++ (#244): .m, .mm and the headers holding Objective-C. Classes, protocols, categories, methods and properties are entities (objc_class, objc_protocol, objc_category, objc_method, objc_property), and messages, property accesses, @selectors, superclasses and protocols are edges, across Objective-C, C and C++. A method is named by its selector, Motor::startWithSpeed:, with the :: of the other C languages; knot callers takes Motor.startWithSpeed: too. On the sources of AFNetworking, SDWebImage, fmdb and ComponentKit, 790 files, less than 0.03 % of the bytes are not read. A header holding Objective-C used to be read as C or C++. MATLAB files, which have the extension .m too, declare nothing.",
-        "A type found through a using was bound to a type of the same name in TypeScript, Python or C++ (#245). A type is now looked for among those of the languages the file can use, in every language.",
-        "A method an object or a constructor function lacks was bound to that of another object of its file (#246). It is that of what the object is made of ({ ...base }) or of the prototype it inherits (Object.create, util.inherits), or no edge.",
-        "p.store.open(), on an object in a class field, had no caller when it is written in the file of the class (#247)."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     }
   ]
 }
