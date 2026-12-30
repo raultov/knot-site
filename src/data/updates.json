@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:48:24.542Z",
+  "generatedAt": "2026-12-30T13:03:07.241Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "A <PackageReference> with a VersionOverride was indexed with the central version (#280, #281, thanks to @DBrotkatze). It has its own, and an empty version counts as none, as in MSBuild."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.28.5",
+      "title": "The token of a repository URL could be part of the repository's id",
+      "date": "2026-12-30",
+      "summary": "(#122), which every route, log line and metric shows without authentication.",
+      "highlights": [
+        "The token of a repository URL could be part of the repository's id (#122), which every route, log line and metric shows without authentication. A repository at the root of its host, registered as https://<token>@host/, got the id <token>-host: it is host now. The API and the logs also hide the credentials of a URL with three slashes, http:///<token>@host/repo.git, which git reads as if it had two. A repository that has such an id keeps it: delete it, register it again and revoke the token.",
+        "knot 1.39.3, from 1.39.1 (#125; release notes of 1.39.2 and 1.39.3): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+        "GET /api/repos/{id}/graph and /graph/expand took an unknown direction for both (#123), and so one with capitals, such as Outgoing. They read it in any letter case, as /graph/repos does, and answer 400 to anything else.",
+        "/mcp answered 406 to a client that sends Accept in several lines (#124) when application/json was not in the first one."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
@@ -50,7 +64,7 @@
       "summary": "A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library.",
       "highlights": [
         "A run of POST /api/sync/outdated names the consumers it rebuilt before a library newly linked to them (#121). A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library. Once the run has ended, possible_follow_ups lists these pairs ({\"consumer\": \"app\", \"library\": \"lib\"}): a clean sync of each consumer is enough. possible_follow_ups_error says why when Neo4j does not tell them.",
-        "knot 1.39.1, from 1.39.0 (#120; release notes): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+        "knot 1.39.1, from 1.39.0 (#120; release notes): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README of v0.28.4 tells.",
         "A registration whose body does not parse answers 400 (#118), no longer 415 or 422, which openapi.json did not declare.",
         "A node of a cluster reported its own old run, completed at 100%, as the progress of another node's (#113), during that run and after it, and for a repository registered anew under the same id. While a job fetches the source, /progress is idle instead of the end of the run before."
       ],
@@ -77,7 +91,7 @@
       "date": "2026-12-28",
       "summary": ", from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C.",
       "highlights": [
-        "knot 1.39.0, from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. The upgrade note in the README picks them from the dry run.",
+        "knot 1.39.0, from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. The upgrade note in the README of v0.28.4 picks them from the dry run.",
         "A webhook_secret that starts or ends with whitespace is rejected with 400 (#108), as an empty one is. HTTP drops that whitespace from the header GitLab's token comes in, so no delivery could match it.",
         "A repository that commits .knot as a symlink, or a symlink in it, no longer overwrites another repository's index state, or any other file the server can write (#105). A .knot that a repository commits is left out of its checkout, and the server's own is kept through each sync. The next job removes the links an earlier version left there, and logs where each led.",
         "A repository that commits its own .knot/index_state.json kept the entities of deleted files, because each sync took that state for the server's (#105). A clean sync removes those that are left."
@@ -107,7 +121,7 @@
       "highlights": [
         "The dry run of POST /api/sync/outdated tells which languages each repository holds (#104): extensions counts the files of its last index by extension ({\"java\": 120, \"ts\": 34}, null when unknown), next to last_full_rebuild_knot_version. When an upgrade note names some languages only, the ids to send in repo can be picked from one answer. What is planned, and a run, do not change.",
         "Objective-C entities have a category in /graph: classes and categories, protocols, and methods and properties show like those of the other languages.",
-        "knot 1.38.0, from 1.37.0 (#103; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or C#, or headers with Objective-C. The upgrade note in the README picks them from the dry run.",
+        "knot 1.38.0, from 1.37.0 (#103; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or C#, or headers with Objective-C. The upgrade note in the README of v0.28.4 picks them from the dry run.",
         "POST /api/sync/outdated rebuilt a consumer before its library when a clean pass of the library had been cut short (#102), and its calls into the library were lost. A clean pass now leaves the repository and its dependencies in the graph until they are written again. A repository the graph does not know, as 0.28.0 could leave one, goes before the others."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
@@ -125,20 +139,6 @@
         "p.store.open(), on an object in a class field, had no caller when it is written in the file of the class (#247)."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.28.0",
-      "title": "POST /api/sync/outdated clean-syncs the repositories an older knot built…",
-      "date": "2026-12-26",
-      "summary": "One at a time, on one node of the cluster, leaving a slot of the job queue free.",
-      "highlights": [
-        "POST /api/sync/outdated clean-syncs the repositories an older knot built, libraries before their consumers (#100). One at a time, on one node of the cluster, leaving a slot of the job queue free. When a library fails, those depending on it are not requested and the others go on. dry_run=true returns the plan, and GET /api/sync/outdated shows how the run goes. It needs KNOT_SERVER_ALLOW_CLEAN_SYNC=true, as any clean sync.",
-        "knot 1.37.0, from 1.35.1 (#99; release notes of 1.36.0 and 1.37.0): Upgrade every node, then clean-sync every repository holding source code, libraries first (POST /api/sync/outdated?repo=all): some names change, such as those of the Rust methods a trait defines, or of the members of a Kotlin object expression.",
-        "/metrics kept the gauges of a deleted repository (#95), so the age of its last index grew for ever in Grafana. They go with the repository, on every node.",
-        "A DELETE during a Neo4j or Qdrant outage answered 200, left the index there and could not be repeated (#96). It now answers 503 and deletes nothing. If a store fails halfway, the repository stays registered, in error, and the DELETE can be repeated. A client that hangs up no longer cuts a delete short."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
   ]
 }

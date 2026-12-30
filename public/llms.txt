@@ -174,11 +174,11 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 ## Latest releases
 
 - [v1.39.3 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A route built from a constant of another type, Api.BASE, had the value of the… — It has that of Api, however Api is named: alone, with its package or by an import under another name. (2026-12-30)
+- [v0.28.5 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): The token of a repository URL could be part of the repository's id — (#122), which every route, log line and metric shows without authentication. (2026-12-30)
 - [v0.28.4 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): The credentials of a repository URL were shown by the API — , which has no authentication, in the url of GET /api/repos and GET /api/repos/{id}, in last_error when a clone or a fetch failed, and in the log that /api/logs serves. (2026-12-30)
 - [v1.39.2 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Maven dependency written ${project.groupId}:core was linked to nothing (#270) — An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of… (2026-12-29)
 - [v0.28.3 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A run of POST /api/sync/outdated names the consumers it rebuilt before a… — A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library. (2026-12-29)
 - [v1.39.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Maven project that leaves its groupId to its <parent> had no build identity… — It has the groupId and the version of its parent when it writes none of its own. (2026-12-28)
-- [v0.28.2 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.39.0 — , from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. (2026-12-28)
 
 ## Documentation
 
