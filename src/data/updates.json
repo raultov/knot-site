@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-30T15:53:32.353Z",
+  "generatedAt": "2026-12-30T21:28:04.317Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.40.0",
+      "title": "When several modules of a repository declare a class of the same package and…",
+      "date": "2026-12-30",
+      "summary": "The calls that orders makes to its own Service were listed under that of billing, and what this Service inherits looked unused.",
+      "highlights": [
+        "When several modules of a repository declare a class of the same package and name, or several projects in C#, the edges of all of them went to the first by path (#289). The calls that orders makes to its own Service were listed under that of billing, and what this Service inherits looked unused. Calls, superclasses, interfaces, overrides and references now go to the class of the own module, else to that of the nearest one, in any run. A method that only the class of another module has gets no edge, and in C# a class no longer holds (CONTAINS) the members of its namesakes in other projects. Edges to the class of another module where the own one declares it too: | Repository | 1.39.4 | now | |---|---|---| | Grails (Groovy, Java) | 7,698 | 0 | | EF Core (C#) | 3,377 | 7 | | Keycloak (Java) | 3,272 | 0 | | Baeldung tutorials (Java) | 2,186 | 0 | | ktor (Kotlin) | 1,056 | 124 | | Dubbo (Java) | 711 | 0 | | Nacos (Java) | 215 | 0 | Those left are right: in ktor, code of jvm uses the class or the overload that common declares, where jvm has a function of the same name; in EF Core, files under no .csproj use the classes of the projects.",
+        "A run stopped after it wiped the repository, while another one of the same directory went on, left entities out of the index for good, and the next runs reported nothing to do (#290). The runs of a directory now wait for one another, --watch included, and a run says so when it waits. The lock is .knot/index.lock. Two directories indexed under one repository name still do not wait for one another.",
+        "One name of more than 8 KB, as a paragraph written as a Markdown heading, stopped every run, and the error did not name the file (#291). The entity is indexed under the beginning of its name and a hash of the whole, with a warning that names the file.",
+        "With .env.example copied as the README says, KNOT_EMBED_MODEL=BGEBaseENV15 stopped every program, and once the line the error names was removed, knot-indexer used the collection of the other model (#292). The file no longer sets KNOT_EMBED_DIM nor KNOT_QDRANT_COLLECTION, and the runbook says to remove both from an earlier copy."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.39.4",
@@ -111,20 +125,6 @@
         "A repository that commits its own .knot/index_state.json kept the entities of deleted files, because each sync took that state for the server's (#105). A clean sync removes those that are left."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.39.0",
-      "title": "A method that a constructor function lacks was bound to that of another…",
-      "date": "2026-12-27",
-      "summary": "The parent is now followed to where it is declared: through imports and require, in a package (util.inherits(Valve, events.EventEmitter)), through the variables holding it and, between scripts, by…",
-      "highlights": [
-        "A method that a constructor function lacks was bound to that of another function of its file when its parent is not in the file (#253). The parent is now followed to where it is declared: through imports and require, in a package (util.inherits(Valve, events.EventEmitter)), through the variables holding it and, between scripts, by its global name. valve.run() is bound to the run it inherits, wherever that is, or has no edge; only a parent the file does not tell (util.inherits(Valve, make())) leaves the method looked for by its name. What a prototype is given (Object.assign(Valve.prototype, base), $.extend(…)) hides what it inherits, and a method of an object nested in it is none of its function.",
-        "A script using the name of a Python class (new Tank().spin()) was bound to the methods of that class.",
-        "knot callers Motor.boost, the dotted name of a method of Objective-C without arguments, found nothing (#254).",
-        "knot files --path . listed nothing, and neither did the absolute path of the root, given to knot search too (#255). Both restrict nothing now, in the tools of the MCP server as well."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",

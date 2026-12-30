@@ -173,12 +173,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.40.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): When several modules of a repository declare a class of the same package and… — The calls that orders makes to its own Service were listed under that of billing, and what this Service inherits looked unused. (2026-12-30)
 - [v1.39.4 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A constant built from those of a third file had no value in another one (#286) — With ITEMS = Base.API + "/items" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service. (2026-12-30)
 - [v1.39.3 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A route built from a constant of another type, Api.BASE, had the value of the… — It has that of Api, however Api is named: alone, with its package or by an import under another name. (2026-12-30)
 - [v0.28.5 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): The token of a repository URL could be part of the repository's id — (#122), which every route, log line and metric shows without authentication. (2026-12-30)
 - [v0.28.4 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): The credentials of a repository URL were shown by the API — , which has no authentication, in the url of GET /api/repos and GET /api/repos/{id}, in last_error when a clone or a fetch failed, and in the log that /api/logs serves. (2026-12-30)
 - [v1.39.2 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A Maven dependency written ${project.groupId}:core was linked to nothing (#270) — An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of… (2026-12-29)
-- [v0.28.3 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): A run of POST /api/sync/outdated names the consumers it rebuilt before a… — A dependency that first appears during the run, because a manifest gained it or a new knot version finds it, is not in its order, and the consumer may miss calls into the library. (2026-12-29)
 
 ## Documentation
 
