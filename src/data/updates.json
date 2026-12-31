@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-30T21:28:04.317Z",
+  "generatedAt": "2026-12-31T13:49:15.655Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot-server",
+      "version": "0.28.6",
+      "title": "knot 1.40.0",
+      "date": "2026-12-31",
+      "summary": ", from 1.39.3 (#132; release notes of 1.39.4 and 1.40.0): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+      "highlights": [
+        "knot 1.40.0, from 1.39.3 (#132; release notes of 1.39.4 and 1.40.0): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+        "A repository whose id has more than 250 bytes stayed queued for ever (#127), with nothing in the API to say why: the name of its lock file is too long to be created, which was taken for a lock that another node holds. A registration whose id has more than 245 bytes answers 400, and a repository that is stuck so ends in error once the server starts: delete it. Any job that cannot take its lock, though nobody holds it, ends in error with the reason in last_error, such as a .locks/ the server may not write to.",
+        "A local source lost files from its index when the workspace is inside a git repository whose .gitignore matches them (#128). A sync brings them back.",
+        "A file:// URL with percent escapes was refused (#129): file:///srv/my%20app names the directory /srv/my app now, as it does for git. A directory whose own name has such an escape, /srv/my%20app, is registered by its path, or as file:///srv/my%2520app: one registered as file:///srv/my%20app has to be registered again."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.40.0",
@@ -123,20 +137,6 @@
         "A webhook_secret that starts or ends with whitespace is rejected with 400 (#108), as an empty one is. HTTP drops that whitespace from the header GitLab's token comes in, so no delivery could match it.",
         "A repository that commits .knot as a symlink, or a symlink in it, no longer overwrites another repository's index state, or any other file the server can write (#105). A .knot that a repository commits is left out of its checkout, and the server's own is kept through each sync. The next job removes the links an earlier version left there, and logs where each led.",
         "A repository that commits its own .knot/index_state.json kept the entities of deleted files, because each sync took that state for the server's (#105). A clean sync removes those that are left."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.28.1",
-      "title": "The dry run of POST /api/sync/outdated tells which languages each repository…",
-      "date": "2026-12-27",
-      "summary": "(#104): extensions counts the files of its last index by extension ({\"java\": 120, \"ts\": 34}, null when unknown), next to last_full_rebuild_knot_version.",
-      "highlights": [
-        "The dry run of POST /api/sync/outdated tells which languages each repository holds (#104): extensions counts the files of its last index by extension ({\"java\": 120, \"ts\": 34}, null when unknown), next to last_full_rebuild_knot_version. When an upgrade note names some languages only, the ids to send in repo can be picked from one answer. What is planned, and a run, do not change.",
-        "Objective-C entities have a category in /graph: classes and categories, protocols, and methods and properties show like those of the other languages.",
-        "knot 1.38.0, from 1.37.0 (#103; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or C#, or headers with Objective-C. The upgrade note in the README of v0.28.4 picks them from the dry run.",
-        "POST /api/sync/outdated rebuilt a consumer before its library when a clean pass of the library had been cut short (#102), and its calls into the library were lost. A clean pass now leaves the repository and its dependencies in the graph until they are written again. A repository the graph does not know, as 0.28.0 could leave one, goes before the others."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
