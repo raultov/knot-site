@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-31T13:49:15.655Z",
+  "generatedAt": "2026-12-31T22:01:22.901Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.41.0",
+      "title": "The embedding model ran the 128 entities of a batch together, each padded to…",
+      "date": "2026-12-31",
+      "summary": "It now runs at most 16 at a time, those of like length together, with fastembed 8.2.",
+      "highlights": [
+        "The embedding model ran the 128 entities of a batch together, each padded to the longest of them, so most of its work was padding (#306). It now runs at most 16 at a time, those of like length together, with fastembed 8.2. On 16 cores, a full index of 1,942 entities takes 18 s instead of 62, and 1.2 GiB of memory instead of 8.3. With KNOT_BATCH_SIZE=64, as in .env.example, there was less padding to save: it takes about 0.6 of the time, and 1.3 GiB instead of 4.3. The vectors are the same: no new index is needed for it. A search takes the same time.",
+        "An .ignore file in a directory above a repository, such as the ~/.ignore that some keep for ripgrep, left files of the repository out of the index, and a run took out those already indexed (#295). Only the ignore files of the repository count now, as was already so for .gitignore, also when a directory inside it is indexed.",
+        "In a class whose name is too long for Neo4j, the calls to its own methods were lost when another class had a method of the same name, and in C++ could go to that class (#305). So were those from other files and subclasses. A name of more than 2,000 bytes is now shortened wherever it is written, so its edges are those of a short name, in every run.",
+        "Only a dependency on the root artifact of another repository linked to it, not one on a module (#296). Dubbo declares nacos-client, a module of Nacos: knot deps dubbo listed nothing, and knot callers said that what it calls may be unused. A Maven module, a Gradle subproject, a member of an npm or Cargo workspace and any NuGet package now link to their repository. When several build the same one, the consumer comes first, then the repository known by it, then the one with the manifest nearest to its root. Fixtures, examples and nested private npm packages do not count."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot-server",
       "version": "0.28.6",
@@ -111,20 +125,6 @@
         "A node of a cluster reported its own old run, completed at 100%, as the progress of another node's (#113), during that run and after it, and for a repository registered anew under the same id. While a job fetches the source, /progress is idle instead of the end of the run before."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.39.1",
-      "title": "A Maven project that leaves its groupId to its <parent> had no build identity…",
-      "date": "2026-12-28",
-      "summary": "It has the groupId and the version of its parent when it writes none of its own.",
-      "highlights": [
-        "A Maven project that leaves its groupId to its <parent> had no build identity, so knot deps linked none of its consumers (#261). It has the groupId and the version of its parent when it writes none of its own.",
-        "A dependency inside a /* … */ block of several lines in a build.gradle was linked as if it were live (#263). Nothing is read from a comment any more: dependencies, plugins, tasks, group, version, rootProject.name, and the stages and steps of a Jenkinsfile.",
-        "A renamed dependency was linked to the repository called like its alias, not to the one it is on. net = { package = \"acme-net\" } in a Cargo.toml is on acme-net, also when a workspace renames it for its members (#264), and \"kit\": \"npm:@acme/ui-kit@^1.0.0\" in a package.json on @acme/ui-kit, whose functions the files importing kit call (#265). The signature of the dependency tells its alias. A dependency taken with workspace = true has the version its workspace gives it, serde:1.0 where it was serde:unknown.",
-        "With KNOT_REPO_PATH set, an absolute path under the current directory was read as one of the checkout, so knot files --path listed every file for a directory outside it (#266). The current directory is the root when KNOT_REPO_PATH is unset, and only then."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
