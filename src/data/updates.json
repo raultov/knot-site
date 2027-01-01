@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:34:10.135Z",
+  "generatedAt": "2027-01-01T15:34:19.520Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
     {
@@ -15,6 +15,20 @@
         "A build.gradle.kts was only a Kotlin source, so a repository built with the Kotlin DSL, the default of new Gradle builds, was linked to no other (#309). knot deps found nothing in either direction, and knot callers said that what its consumers call may be unused. Its project, dependencies, plugins and tasks are now read as those of a build.gradle, in any mix of the two languages, and its functions keep their callers. A core/core.gradle.kts, named after its directory, is read so too. A build.gradle also gives the plugins of apply plugin:, the tasks of tasks.register and tasks.create, and the dependencies in platform(...) or over several lines: 165 entities in Kafka instead of 41."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
+    {
+      "repo": "knot-server",
+      "version": "0.29.0",
+      "title": "knot 1.41.1",
+      "date": "2027-01-01",
+      "summary": ", from 1.40.0 (#135; release notes of 1.41.0 and 1.41.1): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+      "highlights": [
+        "knot 1.41.1, from 1.40.0 (#135; release notes of 1.41.0 and 1.41.1): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells.",
+        "The remedy of an empty /deps says that the dependencies of tests, fixtures and examples do not count, and names build.gradle.kts among the manifests.",
+        "A panic of knot on one repository stopped the indexing of all of them. It ended the worker of the node: the other repositories stayed pending or queued, also after a restart, which met the same source again. It ends the job of its repository alone now: it goes to error, with the message in last_error, and the jobs of the others go on. One C# file was enough, with an alias of a type that its outer type does not declare, as when a generator writes the rest of it, and a call on it (using Deep = Qa.Outer.Missing.Deep;, Deep.Make().Go()). knot 1.41.1 indexes that file.",
+        "A sync that found the lock of its repository held was counted and timed as an ok job before it had run (#134), and again once it ran. knot_indexing_jobs_total and knot_indexing_duration_seconds get it once, when it has run: the extra samples, of a tenth of a second, lowered the P95 of the durations. In the traces, the span of a job that waits has result=\"deferred\". Fixed by @Pybsama in #136."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot",
@@ -123,20 +137,6 @@
         "knot 1.39.1, from 1.39.0 (#120; release notes): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README of v0.28.4 tells.",
         "A registration whose body does not parse answers 400 (#118), no longer 415 or 422, which openapi.json did not declare.",
         "A node of a cluster reported its own old run, completed at 100%, as the progress of another node's (#113), during that run and after it, and for a repository registered anew under the same id. While a job fetches the source, /progress is idle instead of the end of the run before."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot-server",
-      "version": "0.28.2",
-      "title": "knot 1.39.0",
-      "date": "2026-12-28",
-      "summary": ", from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C.",
-      "highlights": [
-        "knot 1.39.0, from 1.38.0 (#112; release notes): Upgrade every node, then clean-sync the repositories holding JavaScript, TypeScript or Objective-C. The upgrade note in the README of v0.28.4 picks them from the dry run.",
-        "A webhook_secret that starts or ends with whitespace is rejected with 400 (#108), as an empty one is. HTTP drops that whitespace from the header GitLab's token comes in, so no delivery could match it.",
-        "A repository that commits .knot as a symlink, or a symlink in it, no longer overwrites another repository's index state, or any other file the server can write (#105). A .knot that a repository commits is left out of its checkout, and the server's own is kept through each sync. The next job removes the links an earlier version left there, and logs where each led.",
-        "A repository that commits its own .knot/index_state.json kept the entities of deleted files, because each sync took that state for the server's (#105). A clean sync removes those that are left."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
     }
