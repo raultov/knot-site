@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-31T22:01:22.901Z",
+  "generatedAt": "2027-01-01T08:34:10.135Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.41.1",
+      "title": "A name alone in a pattern, x is Limit or case Limit:, was taken for a class…",
+      "date": "2027-01-01",
+      "summary": "With using static Qa.Shared.Limits;, or in a subclass of the class declaring Limit, the reference went to an unrelated Qa.Billing.Limit, and the constant looked unused.",
+      "highlights": [
+        "A name alone in a pattern, x is Limit or case Limit:, was taken for a class even when it is a constant of another file (#307). With using static Qa.Shared.Limits;, or in a subclass of the class declaring Limit, the reference went to an unrelated Qa.Billing.Limit, and the constant looked unused. It goes to the constant or the type of the innermost scope that has one, as in C#. A name before && or || (x is Circle && y) is read too: ILSpy has 118 more references, jellyfin 82 and EF Core 34.",
+        "An alias of a type that its outer type does not declare stopped the whole run: using Deep = Qa.Outer.Missing.Deep; with a call Deep.Make().Go(), as when a generator writes the rest of Outer.",
+        "After an edit of an impl block, a call on a variable named after its type stayed on the old trait (#308). With impl Load for Disk replaced by impl Save for Disk, disk.fetch() in a file that names neither Disk nor the trait called Load::fetch until a --clean. An incremental run now binds such files again when a type gains or loses a trait, when its Deref target, the type an alias names or a supertrait changes, and when a trait is implemented for any type or for a primitive one such as str. An edit that only adds a method reads no more files than before.",
+        "A build.gradle.kts was only a Kotlin source, so a repository built with the Kotlin DSL, the default of new Gradle builds, was linked to no other (#309). knot deps found nothing in either direction, and knot callers said that what its consumers call may be unused. Its project, dependencies, plugins and tasks are now read as those of a build.gradle, in any mix of the two languages, and its functions keep their callers. A core/core.gradle.kts, named after its directory, is read so too. A build.gradle also gives the plugins of apply plugin:, the tasks of tasks.register and tasks.create, and the dependencies in platform(...) or over several lines: 165 entities in Kafka instead of 41."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.41.0",
@@ -97,20 +111,6 @@
         "CodeQL leaves out the unit tests (#[cfg(test)]), whose made-up secrets it reported."
       ],
       "changelogUrl": "https://github.com/raultov/knot-server/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.39.2",
-      "title": "A Maven dependency written ${project.groupId}:core was linked to nothing (#270)",
-      "date": "2026-12-29",
-      "summary": "An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of…",
-      "highlights": [
-        "A Maven dependency written ${project.groupId}:core was linked to nothing (#270). An expression naming the project (${project.groupId}, ${project.version}), its parent (${project.parent.version}) or a property of the same pom.xml has its value in the coordinates of the project, of its dependencies and of its plugins: checkstyle:12.3.1 where it was checkstyle:${checkstyle.version}. A property that only a parent POM declares stays as it is written.",
-        "The group or the version a task sets above those of the project in a build.gradle was taken for the project's, whose consumers were not linked (#273). Only what the project sets counts, in allprojects, an if or a try too, and what subprojects sets when nothing else does.",
-        "The dependencies of some targets alone, [target.'cfg(unix)'.dependencies] in a Cargo.toml (#276), and the optionalDependencies of a package.json (#277) were not dependencies. Their signature tells them from the others: target: cfg(unix), scope: optional.",
-        "A Maven plugin without a groupId was not indexed (#271). It is one of org.apache.maven.plugins."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
     {
       "repo": "knot-server",
