@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2027-01-02T01:27:23.456Z",
+  "generatedAt": "2027-01-02T20:03:13.126Z",
   "source": "https://github.com/raultov/knot + https://github.com/raultov/knot-server",
   "entries": [
+    {
+      "repo": "knot",
+      "version": "1.42.1",
+      "title": "No key of a values.yaml had a caller, so knot callers said that every one may…",
+      "date": "2027-01-02",
+      "summary": "Each is now linked to the templates that read it, in an if, a with, a range, an index or a tpl too, and a key that holds others stands for all of them.",
+      "highlights": [
+        "No key of a values.yaml had a caller, so knot callers said that every one may be unused (#322). Each is now linked to the templates that read it, in an if, a with, a range, an index or a tpl too, and a key that holds others stands for all of them. The values of a subchart count in the chart around it too, under its name or its alias, and the other way round. In seven collections of charts, such as those of prometheus-community, Grafana and GitLab, 94% of the 10,894 keys have a reader. Each key and each variable is shown at its own line instead of the first one.",
+        "A backend, a probe or an ACL that is only given to a VMOD looked unused, as most backends of a director do: pool.add_backend(server1) (#323). The subroutine that gives it now uses it, and so does one that compares it, req.backend_hint == server1. The sources of Varnish have 142 such uses.",
+        "A .h header whose only sign of C++ was a base class, a constructor, a destructor or a function declared in a struct was read as C, and lost that struct or function (#324). One of them is enough now, and so is a mutable, a const after the parameters, a default value of a field, a reference without a name or a raw string. In Bullet and Godot, some 2,000 edges came from the shaders that headers hold in raw strings. Of 46,047 headers, 16 more are read as C++, and all of them are.",
+        "A call on a value that another crate gives could go to a method of the repository with the same name (#325): id.as_u64() in v.get(\"id\").map(|id| id.as_u64()), with v: &serde_json::Value. It has no edge now, unless a trait of the repository gives that method to such types. And a method with pub(super), pub(crate) or pub(in …) is called only from the modules that see it. With rust-analyzer as the judge, the wrong calls of knot go from 271 to 11. Six other projects, ripgrep and tokio among them, have 256 fewer, and 180 right ones more."
+      ],
+      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
+    },
     {
       "repo": "knot",
       "version": "1.42.0",
@@ -83,20 +97,6 @@
         "A run stopped after it wiped the repository, while another one of the same directory went on, left entities out of the index for good, and the next runs reported nothing to do (#290). The runs of a directory now wait for one another, --watch included, and a run says so when it waits. The lock is .knot/index.lock. Two directories indexed under one repository name still do not wait for one another.",
         "One name of more than 8 KB, as a paragraph written as a Markdown heading, stopped every run, and the error did not name the file (#291). The entity is indexed under the beginning of its name and a hash of the whole, with a warning that names the file.",
         "With .env.example copied as the README says, KNOT_EMBED_MODEL=BGEBaseENV15 stopped every program, and once the line the error names was removed, knot-indexer used the collection of the other model (#292). The file no longer sets KNOT_EMBED_DIM nor KNOT_QDRANT_COLLECTION, and the runbook says to remove both from an earlier copy."
-      ],
-      "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
-    },
-    {
-      "repo": "knot",
-      "version": "1.39.4",
-      "title": "A constant built from those of a third file had no value in another one (#286)",
-      "date": "2026-12-30",
-      "summary": "With ITEMS = Base.API + \"/items\" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service.",
-      "highlights": [
-        "A constant built from those of a third file had no value in another one (#286). With ITEMS = Base.API + \"/items\" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service. Each name is now looked for from the file that writes it, through as many files as it takes, what Paths inherits from a class of another file included. A property of the configuration that such a constant holds is read too: a route shows it as <api.base>, and a declarative client takes its URL from it.",
-        "When two modules of a repository declare a class of the same package and name, a route took its constants from the first of them by path (#287). orders could be listed under the paths of billing, and its HTTP clients linked to that service. A route or a client now has the constants of its own module, else those of the nearest one, in Java and in Kotlin, whatever files the run indexes.",
-        "A constant whose regular expression has a <, as in {path: (?<=/).*}, had no value (#288). Its route was listed as /<BrowseResource.URI>, and its HTTP client calls were lost. It has its path, without the patterns.",
-        "run_java_e2e.sh has a case for each of the three, run_http_clients_e2e.sh Tests 410 and 411 for the clients, and run_incremental_e2e.sh Tests 42 and 43 for the edits of the other files. run_index_lifecycle_e2e.sh Test 7 no longer reads the log of the run before, which made it fail at times on a busy machine."
       ],
       "changelogUrl": "https://github.com/raultov/knot/blob/master/CHANGELOG.md"
     },
