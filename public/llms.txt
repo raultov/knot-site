@@ -173,12 +173,12 @@ Production-grade observability ships with knot-server: Prometheus metrics out of
 
 ## Latest releases
 
+- [v1.42.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): With fastembed 9 (#319), a full index of 10,000 entities peaks at 0.6 GiB of… — On 16 cores it takes 55 s instead of 68, and 274 s instead of 331. (2027-01-02)
 - [v1.41.1 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A name alone in a pattern, x is Limit or case Limit:, was taken for a class… — With using static Qa.Shared.Limits;, or in a subclass of the class declaring Limit, the reference went to an unrelated Qa.Billing.Limit, and the constant looked unused. (2027-01-01)
 - [v0.29.0 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.41.1 — , from 1.40.0 (#135; release notes of 1.41.0 and 1.41.1): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells. (2027-01-01)
 - [v1.41.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): The embedding model ran the 128 entities of a batch together, each padded to… — It now runs at most 16 at a time, those of like length together, with fastembed 8.2. (2026-12-31)
 - [v0.28.6 · knot-server](https://github.com/raultov/knot-server/blob/master/CHANGELOG.md): knot 1.40.0 — , from 1.39.3 (#132; release notes of 1.39.4 and 1.40.0): Upgrade every node, then clean-sync the outdated repositories, as the upgrade note in the README tells. (2026-12-31)
 - [v1.40.0 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): When several modules of a repository declare a class of the same package and… — The calls that orders makes to its own Service were listed under that of billing, and what this Service inherits looked unused. (2026-12-30)
-- [v1.39.4 · knot](https://github.com/raultov/knot/blob/master/CHANGELOG.md): A constant built from those of a third file had no value in another one (#286) — With ITEMS = Base.API + "/items" in Paths, @GetMapping(Paths.ITEMS) was listed as /<Paths.ITEMS>, and an HTTP client call was missing from the index or linked to another service. (2026-12-30)
 
 ## Documentation
 
